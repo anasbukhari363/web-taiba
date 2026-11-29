@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Peta Masjid Nabawi & Pelatarannya — Taiba Medina</title>
+<meta name="description" content="Peta interaktif Masjid Nabawi oleh Taiba Medina: pintu masjid 1–42, gerbang pelataran 301–370, toilet 201–236, eskalator, akses kursi roda, Raudhah, parkir bawah tanah, dan fasilitas lainnya." />
+<meta name="theme-color" content="#0f4d3a" />
+<style>
+  :root {
+    --brand: #0f4d3a;
+    --brand-2: #16654c;
+    --gold: #b38a4d;
+    --ink: #24272b;
+    --muted: #6b7078;
+    --line: #e3e5e8;
+    --bg: #f5f3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+  }
+  header.top {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px;
+    background: var(--brand);
+    color: #fff;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .logo svg { width: 38px; height: 38px; }
+  .logo b { display: block; letter-spacing: .14em; font-size: 15px; }
+  .logo small { display: block; color: #d9c49d; font-size: 11px; letter-spacing: .04em; }
+  header h1 { margin: 0 0 0 8px; font-size: 16px; font-weight: 600; opacity: .95; flex: 1; }
+  header h1 span { color: #d9c49d; font-weight: 400; }
+  .btn {
+    border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff;
+    padding: 7px 11px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .btn:hover { background: rgba(255,255,255,.18); }
+  .btn.on { background: #fff; color: var(--brand); }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--line);
+  }
+  .search { position: relative; flex: 1 1 260px; max-width: 420px; }
+  .search input {
+    width: 100%; padding: 9px 12px 9px 34px; border: 1px solid #cfd3d8; border-radius: 10px;
+    font: inherit; font-size: 14px; outline: none;
+  }
+  .search input:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(22,101,76,.15); }
+  .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
+  .results {
+    position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px);
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    max-height: 320px; overflow: auto; display: none;
+  }
+  .results.open { display: block; }
+  .results button {
+    display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: none;
+    padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f2f4;
+  }
+  .results button:hover, .results button.act { background: #f2f7f4; }
+  .results .tag { min-width: 38px; text-align: center; color: #fff; border-radius: 5px; padding: 2px 6px; font-weight: 700; font-size: 12px; }
+  .results .empty { padding: 10px 12px; color: var(--muted); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid #cfd3d8; background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
+  }
+  .chip i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .chip.off { opacity: .45; text-decoration: line-through; }
+  main { flex: 1; display: flex; min-height: 0; position: relative; }
+  #mapbox { flex: 1; position: relative; overflow: hidden; background: #fff; touch-action: none; cursor: grab; }
+  #mapbox.drag { cursor: grabbing; }
+  #map { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
+  .zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .zoom button {
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid #cfd3d8; background: #fff; font-size: 18px; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08); color: var(--ink);
+  }
+  .zoom button:hover { background: #f2f7f4; }
+  aside#info {
+    width: 320px; background: #fff; border-left: 1px solid var(--line); padding: 16px; overflow: auto;
+  }
+  #info h2 { margin: 0 0 2px; font-size: 19px; }
+  #info .kind { color: var(--muted); font-size: 12.5px; margin-bottom: 10px; }
+  #info p { font-size: 14px; line-height: 1.5; margin: 8px 0; }
+  #info .near { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  #info .near h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; }
+  #info .near button {
+    display: flex; width: 100%; gap: 8px; align-items: center; border: 1px solid var(--line); background: #fafafa; border-radius: 8px;
+    padding: 6px 8px; margin-bottom: 6px; font: inherit; font-size: 13px; cursor: pointer; text-align: left;
+  }
+  #info .near button:hover { background: #f2f7f4; }
+  #info .near .tag { min-width: 34px; text-align: center; color: #fff; border-radius: 5px; padding: 1px 5px; font-weight: 700; font-size: 12px; }
+  #info .tips { background: #f7f3ea; border: 1px solid #eadfc8; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+  #info .tips b { color: var(--brand); }
+  #info .close { float: right; border: 0; background: none; font-size: 20px; cursor: pointer; color: var(--muted); display: none; }
+  #info .note { color: var(--muted); font-size: 11.5px; margin-top: 14px; line-height: 1.45; }
+
+  /* map interactivity */
+  #map .hot { cursor: pointer; }
+  #map .hot:hover > :first-child { filter: brightness(1.15); }
+  #map.hide-door .L-door,
+  #map.hide-gate .L-gate,
+  #map.hide-wc .L-wc,
+  #map.hide-park .L-park,
+  #map.hide-access .L-access,
+  #map.hide-service .L-service,
+  #map.hide-label .L-label { display: none; }
+  .pulse { animation: pulse 1.3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0% { opacity: 1; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.8); } }
+
+  @media (max-width: 860px) {
+    header h1 { display: none; }
+    header.top { padding: 8px 10px; gap: 8px; }
+    .logo { flex: 1; }
+    .logo small, #btnPrint { display: none; }
+    .btn { padding: 6px 9px; font-size: 12px; }
+    .toolbar { padding: 8px 10px; }
+    .search { max-width: none; flex-basis: 100%; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+    .chip { white-space: nowrap; }
+    aside#info {
+      position: absolute; left: 0; right: 0; bottom: 0; width: auto; max-height: 46%;
+      border-left: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.12);
+      transform: translateY(100%); transition: transform .2s ease; z-index: 10;
+    }
+    aside#info.open { transform: translateY(0); }
+    #info .close { display: block; }
+    .zoom { bottom: 14px; }
+  }
+  @media print {
+    header.top, .toolbar, .zoom, aside#info { display: none !important; }
+    body { background: #fff; }
+    #mapbox { overflow: visible; }
+    @page { size: A3 landscape; margin: 8mm; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#" aria-label="Taiba Medina">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="#fff" opacity=".1"/>
+      <path d="M10 38h28v-4H10z" fill="#d9c49d"/>
+      <path d="M13 34c0-9 5-15 11-17 6 2 11 8 11 17z" fill="#2fa36b"/>
+      <path d="M24 17v-7" stroke="#d9c49d" stroke-width="2"/>
+      <circle cx="24" cy="9" r="2" fill="#d9c49d"/>
+      <path d="M7 38V20M41 38V20" stroke="#d9c49d" stroke-width="2.4"/>
+      <path d="M5.5 20h3l-1.5-4zM39.5 20h3l-1.5-4z" fill="#d9c49d"/>
+    </svg>
+    <span><b>TAIBA MEDINA</b><small data-i18n="tagline">Panduan Jamaah di Madinah</small></span>
+  </a>
+  <h1><span data-i18n="h1a">Peta Interaktif</span> · <span style="color:#fff" data-i18n="h1b">Masjid Nabawi & Pelatarannya</span></h1>
+  <button class="btn" id="btnLang" title="Bahasa / Language">EN</button>
+  <button class="btn" id="btnPng" data-i18n="png">Unduh PNG</button>
+  <button class="btn" id="btnPrint" data-i18n="print">Cetak</button>
+</header>
+<div class="toolbar">
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="Cari: pintu 25, gerbang 325, toilet 229, raudhah, zamzam…" />
+    <div class="results" id="results"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<main>
+  <div id="mapbox">
+    <svg id="map" viewBox="0 0 2000 1354" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="zoom">
+      <button id="zin" title="Perbesar">+</button>
+      <button id="zout" title="Perkecil">−</button>
+      <button id="zreset" title="Lihat semua">⤢</button>
+    </div>
+  </div>
+  <aside id="info"></aside>
+</main>
+
+<script>
+/* =====================================================================
+   Peta Masjid Nabawi — Taiba Medina
+   Semua elemen digambar sebagai SVG dari data di bawah (koordinat 2000×1354,
+   orientasi sama dengan peta resmi: Kiblat/Selatan di atas, Timur di kiri).
+   ===================================================================== */
+const W = 2000, H = 1354;
+let LANG = (localStorage.getItem('tm-lang') || 'id');
+const T = (id, en) => ({ id, en: en ?? id });
+const L = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[LANG] ?? o.id));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const C = {
+  south: '#5f7d3c', sw: '#6d4c9c', west: '#e2801f', north: '#c8163f', east: '#1d6db3',
+  brand: '#0f4d3a', gold: '#b38a4d', wall: '#4d4f53', door: '#5a5c60', brown: '#8a673a',
+  pink: '#f4d7e7', pinkLine: '#c77fb0', women: '#b0237a', esc: '#2aa84a', wheel: '#1f3f9c',
+};
+const SIDE = {
+  south: T('Pelataran Selatan', 'Southern Courtyard'),
+  sw: T('Pelataran Barat Daya', 'Southwest Courtyard'),
+  west: T('Pelataran Barat', 'Western Courtyard'),
+  north: T('Pelataran Utara', 'Northern Courtyard'),
+  east: T('Pelataran Timur', 'Eastern Courtyard'),
+};
+const KIND = {
+  door: T('Pintu Masjid', 'Mosque Door'),
+  gate: T('Gerbang Pelataran', 'Courtyard Gate'),
+  wc: T('Toilet / Tempat Wudhu', 'Restroom / Ablution'),
+  park: T('Akses Parkir Bawah Tanah', 'Underground Parking Access'),
+  access: T('Aksesibilitas', 'Accessibility'),
+  service: T('Layanan & Fasilitas', 'Services & Facilities'),
+  landmark: T('Tempat Penting', 'Landmark'),
+  area: T('Area', 'Area'),
+};
+
+/* ------------------------------ DATA ------------------------------ */
+// Pintu masjid 1–42: [nomor, x, y]
+const DOORS = [
+  [1, 841, 527], [2, 841, 548], [3, 841, 574], [4, 848, 594], [5, 963, 581], [6, 1070, 594],
+  [7, 1138, 648], [8, 1138, 694], [9, 1138, 747], [10, 1138, 801], [11, 1138, 864], [12, 1138, 898],
+  [13, 1138, 944], [14, 1138, 992], [15, 1070, 1046], [16, 1016, 1060], [17, 965, 1055], [18, 912, 1060],
+  [19, 846, 1046], [20, 783, 1060], [21, 735, 1055], [22, 686, 1060], [23, 618, 1046], [24, 546, 1060],
+  [25, 499, 1055], [26, 449, 1060], [27, 397, 1046], [28, 325, 992], [29, 325, 944], [30, 325, 898],
+  [31, 325, 864], [32, 325, 801], [33, 325, 747], [34, 325, 694], [35, 325, 648], [36, 399, 594],
+  [37, 499, 581], [38, 595, 594], [39, 632, 593], [40, 632, 577], [41, 632, 527], [42, 735, 503],
+];
+const DOOR_NAMES = {
+  1: T('Bab As-Salam', 'Bab As-Salam'),
+  40: T('Bab Jibril', 'Bab Jibril'),
+  41: T('Bab Al-Baqi\'', 'Bab Al-Baqi\''),
+  21: T('Gerbang Raja Fahd', 'King Fahd Gate'),
+};
+function doorSide(n) {
+  if (n <= 4) return T('Sisi barat Masjid Lama — paling dekat ke Raudhah & Makam Nabi ﷺ', 'West side of the Old Mosque — closest to the Rawdah & the Prophet’s ﷺ chamber');
+  if (n <= 6) return T('Sisi selatan (kiblat) Perluasan Barat', 'South (qiblah) side of the Western Expansion');
+  if (n <= 14) return T('Sisi barat masjid', 'West side of the mosque');
+  if (n <= 27) return T('Sisi utara masjid', 'North side of the mosque');
+  if (n <= 35) return T('Sisi timur masjid', 'East side of the mosque');
+  if (n <= 38) return T('Sisi selatan (kiblat) Perluasan Timur', 'South (qiblah) side of the Eastern Expansion');
+  if (n <= 41) return T('Sisi timur Masjid Lama — dekat pintu masuk Raudhah', 'East side of the Old Mosque — near the Rawdah entrance');
+  return T('Sisi selatan (kiblat) Masjid Lama', 'South (qiblah) side of the Old Mosque');
+}
+
+// Gerbang pelataran: [nomor, xTag, yTag, xWall, yWall, rotasi, sisi]
+const GATES = [];
+[[365, 357], [366, 445], [367, 515], [368, 600], [369, 668], [370, 755], [301, 825], [302, 852], [303, 880],
+ [304, 935], [305, 990], [306, 1066], [307, 1138], [308, 1224]].forEach(([n, x]) => GATES.push([n, x, 181, x, 198, 0, 'south']));
+GATES.push([309, 1308, 181, 1308, 198, 0, 'sw']);
+[[310, 238], [311, 267], [312, 366], [313, 395]].forEach(([n, y]) => GATES.push([n, 1369, y, 1352, y, 90, 'sw']));
+[[314, 455], [315, 484], [316, 512], [317, 560], [318, 672], [319, 736], [320, 819], [321, 887], [322, 942],
+ [323, 1002], [324, 1094], [325, 1149], [326, 1205], [327, 1237]].forEach(([n, y]) => GATES.push([n, 1369, y, 1352, y, 90, 'west']));
+[[343, 178], [342, 212], [341, 268], [340, 299], [339, 366], [338, 490], [337, 582], [331, 873], [330, 965],
+ [329, 1097], [328, 1248]].forEach(([n, x]) => GATES.push([n, x, 1280, x, 1265, 180, 'north']));
+[[336, 680], [335, 706], [334, 733], [333, 759], [332, 785]].forEach(([n, x]) => GATES.push([n, x, 1280, x + 3, 1228, 180, 'north']));
+[[364, 285], [363, 315], [362, 385], [361, 415], [360, 473], [359, 503]].forEach(([n, y]) => GATES.push([n, 309, y, 333, y, -90, 'east']));
+[[358, 300, 556, 333, 565], [357, 290, 575, 324, 582], [356, 280, 593, 315, 598], [355, 270, 611, 306, 614]]
+  .forEach(([n, x, y, wx, wy]) => GATES.push([n, x - 6, y, wx, wy, -62.01, 'east']));
+[[354, 207, 630, 207, 646], [353, 181, 639, 181, 656], [352, 155, 648, 155, 665]]
+  .forEach(([n, x, y, wx, wy]) => GATES.push([n, x, y, wx, wy, -19.6, 'east']));
+[[351, 697], [350, 729], [349, 789], [348, 821], [347, 981], [346, 1014], [345, 1160], [344, 1192]]
+  .forEach(([n, y]) => GATES.push([n, 95, y, 118, y, -90, 'east']));
+
+// Toilet: g = m (pria) | w (wanita) | mw (pria & wanita) | d (difabel)
+// Blok vertikal (selatan & utara): [x, warna/sisi, [noAtas, gAtas], [noBawah, gBawah], pakaiP, profil]
+const VSTACK_S = { wc1: 241, n1: 277, p: 303, n2: 333, wc2: 372 };
+const VSTACK_N = { wc1: 1108, n1: 1144, p: 1172, n2: 1200, wc2: 1236 };
+const VSTACKS = [
+  [443, 'south', [202, 'mw'], [201, 'm'], true, VSTACK_S],
+  [634, 'south', [204, 'd'], [203, 'm'], true, VSTACK_S],
+  [820, 'south', [206, 'm'], [205, 'm'], true, VSTACK_S],
+  [1003, 'south', [208, 'm'], [207, 'm'], true, VSTACK_S],
+  [1187, 'south', [210, 'mw'], [209, 'm'], true, VSTACK_S],
+  [440, 'north', [229, 'w'], [230, 'mw'], true, VSTACK_N],
+  [634, 'north', [227, 'm'], [228, 'm'], true, VSTACK_N],
+  [833, 'north', [225, 'm'], [226, 'm'], true, VSTACK_N],
+  [1008, 'north', [223, 'w'], [224, 'mw'], true, VSTACK_N],
+  [1187, 'north', [221, 'mw'], [222, 'm'], true, VSTACK_N],
+  [1308, 'north', [219, 'w'], [220, 'm'], false, VSTACK_N],
+];
+// Pasangan horizontal (barat & timur): [xKiri, xKanan, yWC, sisi, [noKiri,g], [noKanan,g], pakaiP]
+const HPAIRS = [
+  [1187, 1308, 448, 'west', [211, 'm'], [212, 'm'], true],
+  [1187, 1308, 647, 'west', [213, 'm'], [214, 'm'], true],
+  [1187, 1308, 842, 'west', [215, 'w'], [216, 'm'], true],
+  [1187, 1308, 1037, 'west', [217, 'w'], [218, 'w'], true],
+  [155, 267, 750, 'east', [236, 'm'], [235, 'm'], true],
+  [155, 267, 885, 'east', [234, 'm'], [233, 'w'], true],
+  [155, 267, 1110, 'east', [232, 'mw'], [231, 'w'], true],
+];
+const EXTRA_P = [[1248, 1108, 'north']];
+
+const G_TXT = {
+  m: T('Toilet Pria', "Men's restroom"),
+  w: T('Toilet Wanita', "Women's restroom"),
+  mw: T('Toilet Pria & Wanita', "Men's & women's restrooms"),
+  d: T('Toilet Difabel (berkebutuhan khusus)', 'Restroom for people with special needs'),
+};
+
+/* ---------------------------- REGISTRY ---------------------------- */
+const REG = {};
+function reg(id, o) { REG[id] = Object.assign({ id }, o); return id; }
+
+/* ------------------------------ ICONS ----------------------------- */
+const DEFS = `
+<defs>
+  <linearGradient id="gBaqi" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f6e7c7"/><stop offset="1" stop-color="#f6e7c7" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gS" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dfe9cf"/><stop offset="1" stop-color="#dfe9cf" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gSW" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3d8f0"/><stop offset="1" stop-color="#e3d8f0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gSWr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3d8f0"/><stop offset="1" stop-color="#e3d8f0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe0c4"/><stop offset="1" stop-color="#fbe0c4" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d3dc"/><stop offset="1" stop-color="#f7d3dc" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gE" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#cfe2f4"/><stop offset="1" stop-color="#cfe2f4" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gVisit" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e9de2c"/><stop offset=".7" stop-color="#f3ec8a"/><stop offset="1" stop-color="#f3ec8a" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gGlow"><stop offset="0" stop-color="#fff35a" stop-opacity=".95"/><stop offset="1" stop-color="#fff35a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gDome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fae6e"/><stop offset="1" stop-color="#0d6b3c"/></linearGradient>
+  <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e0"/></linearGradient>
+
+  <pattern id="pDia" width="30" height="30" patternUnits="userSpaceOnUse">
+    <rect width="30" height="30" fill="#f3f4f5"/>
+    <path d="M15 6 24 15 15 24 6 15Z" fill="none" stroke="#e2a9b3" stroke-width="1"/>
+    <path d="M15 10.5 19.5 15 15 19.5 10.5 15Z" fill="none" stroke="#9cc3d9" stroke-width="1"/>
+    <circle cx="15" cy="15" r="1.6" fill="#9cc3d9"/>
+  </pattern>
+  <pattern id="pGeo" width="36" height="36" patternUnits="userSpaceOnUse">
+    <rect width="36" height="36" fill="#f1f2f3"/>
+    <path d="M18 3 22 14 33 18 22 22 18 33 14 22 3 18 14 14Z M0 0 8 8M36 0 28 8M0 36 8 28M36 36 28 28" fill="none" stroke="#dcdee1" stroke-width="1"/>
+  </pattern>
+  <pattern id="pSahn" width="26" height="26" patternUnits="userSpaceOnUse">
+    <rect width="26" height="26" fill="#f3f7fc"/>
+    <path d="M13 0 26 13 13 26 0 13Z M0 0 26 26 M26 0 0 26 M13 4 22 13 13 22 4 13Z" fill="none" stroke="#a8c4e6" stroke-width=".8"/>
+  </pattern>
+  <pattern id="pHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="8" height="8" fill="#c9cbcf"/><path d="M0 0V8" stroke="#e6e7e9" stroke-width="3"/>
+  </pattern>
+  <pattern id="pCobble" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#d3d4d6"/><circle cx="6" cy="6" r="3.2" fill="none" stroke="#eceded" stroke-width="1.2"/>
+  </pattern>
+
+  <symbol id="i-man" viewBox="0 0 24 24"><circle cx="12" cy="3.6" r="2.7" fill="currentColor"/><path d="M8.6 7.6h6.8c1 0 1.7.8 1.7 1.7V15h-2v8h-2.6v-6.5h-1V23H8.9v-8h-2V9.3c0-.9.8-1.7 1.7-1.7z" fill="currentColor"/></symbol>
+  <symbol id="i-woman" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M12 1.2c-3.1 0-5.3 2.4-5.3 5.4 0 1.6.6 3 1.7 4L4.6 22.8h14.8L15.6 10.6c1.1-1 1.7-2.4 1.7-4 0-3-2.2-5.4-5.3-5.4zm0 3.1c1.4 0 2.4 1.1 2.4 2.5S13.4 9.3 12 9.3 9.6 8.2 9.6 6.8s1-2.5 2.4-2.5z"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7v6.5h6.2l2.8 5.5 2-1"/><path d="M9 10.3h5"/><path d="M6.6 11.2a5.6 5.6 0 1 0 7.8 6.5"/></g><circle cx="9.2" cy="3.6" r="2.3" fill="currentColor"/></symbol>
+  <symbol id="i-ramp" viewBox="0 0 24 24"><use href="#i-wheel" x="0" y="-1" width="21" height="21"/><path d="M1 23 23 17v6z" fill="currentColor"/></symbol>
+  <symbol id="i-esc" viewBox="0 0 24 24"><path d="M1.5 20.5h5.2l9-10.2h6.8v3.6h-5.2l-9 10.2H1.5z" fill="${C.esc}"/><path d="M1.5 20.5h5.2l9-10.2h6.8" fill="none" stroke="#0f6c2b" stroke-width="1"/><circle cx="12.6" cy="4.2" r="1.6" fill="#0f6c2b"/><path d="M11.4 6.4h2.4v4.4l-2.4 2.6z" fill="#0f6c2b"/><circle cx="17.4" cy="2" r="1.5" fill="#0f6c2b"/><path d="M16.2 4h2.4v3.6h-2.4z" fill="#0f6c2b"/></symbol>
+  <symbol id="i-lift" viewBox="0 0 24 24"><rect x="1" y="7" width="22" height="16" rx="1.5" fill="#fff" stroke="#1d6db3" stroke-width="1.6"/><g fill="#1d3f9c"><circle cx="6.5" cy="11" r="1.6"/><circle cx="12" cy="11" r="1.6"/><circle cx="17.5" cy="11" r="1.6"/><path d="M5 13.2h3v6.5H5zM10.5 13.2h3v6.5h-3zM16 13.2h3v6.5h-3z"/></g><path d="M9 6V1.4M7 3.4 9 1.2l2 2.2M15 1.4V6M13 4l2 2.2L17 4" fill="none" stroke="#2a8fe0" stroke-width="1.6"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><rect x="2" y="3" width="6" height="19" rx="1" fill="#1d6db3"/><rect x="8.6" y="4" width="4.5" height="18" rx=".8" fill="#9a9da3"/><rect x="13.6" y="3.4" width="4" height="18.6" rx=".8" fill="#8a5a33"/><rect x="18.1" y="4.6" width="3.8" height="17.4" rx=".8" fill="#5b3a22"/><path d="M3.5 6h3M3.5 19h3" stroke="#fff" stroke-width="1"/></symbol>
+  <symbol id="i-wdist" viewBox="0 0 24 24"><rect x="2.5" y="1.5" width="19" height="3.2" fill="${C.north}"/><rect x="3" y="6" width="18" height="17" fill="#fff" stroke="${C.north}" stroke-width="1.8"/><use href="#i-wheel" x="6" y="8.5" width="12" height="12" style="color:${C.north}"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M8 9.5a5.5 5.5 0 1 1 11 0c0 3-2.6 3.8-3.2 6.2-.5 2.3-1.8 4.3-4.3 4.3-1.7 0-3-1-3.5-2.4" fill="none" stroke="#1d6db3" stroke-width="2.1" stroke-linecap="round"/><path d="M11.2 9.8a2.3 2.3 0 1 1 4.6 0c0 1.4-1.3 1.6-1.6 2.8" fill="none" stroke="#1d6db3" stroke-width="1.8" stroke-linecap="round"/><path d="M3 21 22 3" stroke="#1d6db3" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-crescent" viewBox="0 0 24 24"><path d="M16.5 1.6A10.6 10.6 0 1 0 16.5 22.4 8.6 8.6 0 1 1 16.5 1.6z" fill="#e1132c"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 24 24"><path d="M12 .8 22 6.5v11L12 23.2 2 17.5v-11z" fill="#eef8f7" stroke="#5cc2bd" stroke-width="1"/><circle cx="8.6" cy="7" r="1.9" fill="#1fa093"/><path d="M6.7 9.4h3.8l1.7 3.8-1.3.6-.9-1.8v6.6H8.4v-4H8.2v4H6.6v-6.6l-1.6 1.7-.9-1z" fill="#1fa093"/><circle cx="15.6" cy="8.6" r="1.6" fill="#1fa093"/><path d="M14 10.6h3.2l1.6 3.2-1.1.5-.9-1.6v5.6h-1.3v-3.4h-.2v3.4H14v-5.6l-1.1 1-.8-.8z" fill="#1fa093"/></symbol>
+  <symbol id="i-drops" viewBox="0 0 24 24"><path d="M12 1.5s-3.4 4.6-3.4 6.8a3.4 3.4 0 0 0 6.8 0C15.4 6.1 12 1.5 12 1.5zM6.5 12s-3.2 4.3-3.2 6.4a3.2 3.2 0 0 0 6.4 0C9.7 16.3 6.5 12 6.5 12zM17.5 10s-3.2 4.3-3.2 6.4a3.2 3.2 0 0 0 6.4 0C20.7 14.3 17.5 10 17.5 10z" fill="#1d8fe0"/></symbol>
+  <symbol id="i-lost" viewBox="0 0 24 24"><rect x="11" y="2.5" width="9" height="8" rx="2" fill="#c98f52" transform="rotate(14 15 6)"/><rect x="3" y="3" width="7" height="9" rx="1.5" fill="#fff" stroke="#222" stroke-width="1.5" transform="rotate(-24 6 7)"/><rect x="3.5" y="10.5" width="17" height="12" rx="1.5" fill="#111"/><path d="M10 14.3a2 2 0 1 1 2.8 1.8c-.6.3-.8.6-.8 1.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".95" fill="#fff"/></symbol>
+  <symbol id="i-hajj" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z" fill="#e0886a"/><path d="M12 6 18 12 12 18 6 12Z" fill="none" stroke="#fff" stroke-width="1" opacity=".7"/></symbol>
+  <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 2.5 13.3 6h-2.6z" fill="#c9a23d"/><path d="M4 21V12.5a8 8 0 0 1 16 0V21z" fill="#3a3a3a"/><path d="M4 15h16v2H4z" fill="#d5ad45"/><path d="M2 21h20v1.5H2z" fill="#2c7a46"/></symbol>
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 3.2V1M12 3.2c-4 1.2-6.4 4-6.4 7.4h12.8c0-3.4-2.4-6.2-6.4-7.4z" fill="#2d5a7b" stroke="#2d5a7b" stroke-width=".8"/><path d="M2.5 11.6h19v1.6h-19z" fill="#2d5a7b"/><path d="M3.5 23V14h17v9h-3.4v-4.2a1.7 1.7 0 0 0-3.4 0V23h-3.4v-4.2a1.7 1.7 0 0 0-3.4 0V23z" fill="#2d5a7b"/><path d="M1 23V8.5L1.8 6l.8 2.5V23zM21.4 23V8.5l.8-2.5.8 2.5V23z" fill="#2d5a7b"/></symbol>
+  <symbol id="i-kaaba" viewBox="0 0 24 24"><path d="M12 2 22 6.5v11L12 22 2 17.5v-11z" fill="#1b1b1b"/><path d="M2 6.5 12 11l10-4.5L12 2z" fill="#3a3a3a"/><path d="M2 9.2 12 13.7l10-4.5v2.4L12 16.1 2 11.6z" fill="#d6ac3c"/></symbol>
+  <symbol id="i-rawdah" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.4" fill="#0f6b3f" stroke="#fff" stroke-width=".8"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="#fff" stroke-width=".7"/><path d="M8.2 19V9.5h1.4V7.3l.7-1.6.7 1.6v2.2h1.4V19z" fill="#fff"/><path d="M13.4 19v-6.3l1.5-2.8 1.5 2.8V19z" fill="#fff" opacity=".9"/><path d="M12.6 19h4.6" stroke="#fff" stroke-width=".9"/></symbol>
+  <symbol id="i-rawdahtile" viewBox="0 0 24 24"><rect width="24" height="24" fill="#dcebc6"/><path d="M5 22V7.5h1.6V4.6l.9-2.4.9 2.4v2.9H10V22z" fill="#3f6d2c"/><path d="M13 22v-8.2l2.5-4.2 2.5 4.2V22zM12.4 22h7.6" fill="#7a9a5a" stroke="#7a9a5a" stroke-width=".6"/><path d="M5.6 10h3.8M5.6 13h3.8" stroke="#dcebc6" stroke-width=".7"/></symbol>
+  <symbol id="i-hujrah" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2e5d33"/><circle cx="12" cy="12" r="11" fill="none" stroke="#a9c48a" stroke-width="1.3" stroke-dasharray="2 1.4"/><text x="12" y="15.6" text-anchor="middle" font-size="10" fill="#e8f1d8" font-family="'Amiri','Noto Naskh Arabic',serif">ﷺ</text></symbol>
+  <symbol id="i-arches" viewBox="0 0 28 12"><rect width="28" height="12" fill="#3b3b3b"/><path d="M2 12V6a2.4 2.4 0 0 1 4.8 0v6M8.6 12V6a2.4 2.4 0 0 1 4.8 0v6M15.2 12V6a2.4 2.4 0 0 1 4.8 0v6M21.4 12V6a2.4 2.4 0 0 1 4.8 0v6" fill="#f3d23a"/></symbol>
+  <symbol id="i-dome" viewBox="0 0 24 24"><rect x=".5" y=".5" width="23" height="23" rx="1" fill="#fbf7ee" stroke="#c9b48c" stroke-width=".9"/><rect x="2.6" y="2.6" width="18.8" height="18.8" fill="none" stroke="#e3d6bb" stroke-width=".6"/><circle cx="12" cy="12" r="7.6" fill="#fffdf6" stroke="#d9c49d" stroke-width=".8"/><g stroke="#e0b26b" stroke-width=".9"><path d="M12 6.4v11.2M6.4 12h11.2M8 8l8 8M16 8l-8 8"/></g><circle cx="12" cy="12" r="2.6" fill="#f0c98a"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e8562a"/><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.1.9-1.1 1.8v.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="#fff"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2f5a2a"/><circle cx="9" cy="9" r="4" fill="#4b8040"/><circle cx="15" cy="14" r="4" fill="#3d6f35"/></symbol>
+  <symbol id="i-dome-hero" viewBox="0 0 100 100"><path d="M50 4v13" stroke="#c9a23d" stroke-width="2"/><circle cx="50" cy="5" r="2.4" fill="#c9a23d"/><path d="M50 16c-18 4-30 18-30 38h60c0-20-12-34-30-38z" fill="url(#gDome)"/><path d="M38 24c-6 6-9 16-9 30" stroke="#7fd8a6" stroke-width="2.5" fill="none" opacity=".55"/><rect x="15" y="52" width="70" height="7" rx="2" fill="#0d6b3c"/><path d="M14 59h72l6 33H8z" fill="url(#gBase)"/><g fill="#1b2a33"><circle cx="50" cy="73" r="3.6"/><circle cx="43" cy="81" r="3.6"/><circle cx="57" cy="81" r="3.6"/><circle cx="36" cy="88" r="3.6"/><circle cx="50" cy="88" r="3.6"/><circle cx="64" cy="88" r="3.6"/></g></symbol>
+</defs>`;
+
+/* ----------------------------- HELPERS ---------------------------- */
+const R = (x, y, w, h, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${a}/>`;
+const use = (id, x, y, s, a = '') => `<use href="#${id}" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" ${a}/>`;
+function tx(x, y, s, size, a = '') {
+  return `<text x="${x}" y="${y}" font-size="${size}" ${a}>${esc(s)}</text>`;
+}
+function lines(x, y, arr, size, lh, a = '') {
+  const t = arr.map((s, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${esc(s)}</tspan>`).join('');
+  return `<text x="${x}" y="${y}" font-size="${size}" ${a}>${t}</text>`;
+}
+const HALO = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
+
+/* ------------------------------ BUILD ----------------------------- */
+function build() {
+  for (const k in REG) delete REG[k];
+  const o = [];
+  o.push(DEFS);
+  o.push(R(0, 0, W, H, 'fill="#fff"'));
+
+  /* ---------- Baqi' & area timur ---------- */
+  o.push(`<path d="M72 112H276V540Q272 590 238 606L70 642Z" fill="url(#gBaqi)"/>`);
+  o.push(`<path d="M72 112H276V540" fill="none" stroke="#b9b9b9" stroke-width="3" stroke-dasharray="14 9"/>`);
+  o.push(`<path d="M70 642 238 590" fill="none" stroke="#b9b9b9" stroke-width="3" stroke-dasharray="14 9"/>`);
+  o.push(`<path d="M120 112 276 228M150 112 276 205" fill="none" stroke="#c8c8c8" stroke-width="4" stroke-dasharray="16 10"/>`);
+  // kompas kiblat
+  o.push(`<g class="L-label">`);
+  o.push(tx(148, 266, LANG === 'id' ? 'Kiblat' : 'Qiblah', 26, 'font-weight="700" text-anchor="middle" fill="#111"'));
+  o.push(`<circle cx="148" cy="350" r="61" fill="none" stroke="#2b2b2b" stroke-width="2.5"/>`);
+  [[148, 289, 'S', 'S'], [148, 411, 'U', 'N'], [87, 350, 'T', 'E'], [209, 350, 'B', 'W']].forEach(([x, y, a, b]) => {
+    o.push(`<circle cx="${x}" cy="${y}" r="13" fill="#fbf1dc"/>` + tx(x, y + 7, LANG === 'id' ? a : b, 20, 'text-anchor="middle" fill="#222" font-weight="600"'));
+  });
+  o.push(`<path d="M148 300 162 326H134Z" fill="#e1132c"/>`);
+  o.push(use('i-kaaba', 148, 360, 56));
+  o.push(lines(148, 458, LANG === 'id' ? ['Pemakaman', "Al-Baqi'"] : ["Al-Baqi'", 'Graveyard'], 29, 34, 'font-weight="700" text-anchor="middle" fill="#8a8a8a"'));
+  o.push(`</g>`);
+  o.push(hot('baqi', 'landmark', T("Pemakaman Al-Baqi' (Jannatul Baqi')", "Al-Baqi' Graveyard (Jannat al-Baqi')"),
+    T("Pemakaman bersejarah di sisi timur Masjid Nabawi, tempat dimakamkannya banyak sahabat dan keluarga Nabi ﷺ. Akses dari Pelataran Timur (sekitar gerbang 355–364).",
+      "Historic cemetery on the east side of the Prophet's Mosque where many Companions and members of the Prophet's ﷺ family are buried. Reached from the Eastern Courtyard (around gates 355–364)."),
+    148, 470, `<rect x="80" y="430" width="140" height="80" fill="transparent"/>`, 'L-label'));
+  o.push(hot('jibreel-hc', 'service', T('Pusat Kesehatan Bab Jibril', 'Bab Jibreel Health Care Center'),
+    T('Layanan kesehatan / pertolongan pertama di sisi timur, dekat Pemakaman Baqi\'.', 'Health / first-aid service on the east side, near Al-Baqi\'.'),
+    265, 534, use('i-crescent', 265, 534, 30) + lines(205, 520, LANG === 'id' ? ['Pusat Kesehatan', 'Bab Jibril'] : ['Bab Jibreel', 'Health Care Center'], 12, 15, `text-anchor="middle" fill="#444" ${HALO}`), 'L-service'));
+  o.push(hot('lost-children', 'service', T('Pusat Anak Hilang', 'Center for Lost Children'),
+    T('Jika terpisah dari anak, datangi pusat ini atau tanyakan ke petugas terdekat.', 'If you get separated from a child, come here or ask the nearest staff member.'),
+    188, 605, use('i-kids', 188, 605, 30) + lines(185, 566, LANG === 'id' ? ['Pusat Anak', 'Hilang'] : ['Center for Lost', 'Children'], 11.5, 14, `text-anchor="middle" fill="#555" ${HALO}`), 'L-service'));
+  o.push(hot('care-center', 'service', T('Pusat Layanan (Care Center)', 'Care Center'),
+    T('Pusat layanan jamaah di sisi timur.', 'Visitor care center on the east side.'),
+    118, 624, use('i-care', 118, 624, 26) + tx(115, 598, LANG === 'id' ? 'Pusat Layanan' : 'Care Center', 12, `text-anchor="middle" fill="#444" ${HALO}`), 'L-service'));
+
+  /* ---------- Jalan ---------- */
+  o.push(`<path d="M0 62H1352Q1390 62 1392 100V102H1376V95H0Z" fill="#a9abae"/>`);
+  o.push(`<path d="M0 78H1370" stroke="#fff" stroke-width="2" stroke-dasharray="12 9"/>`);
+  o.push(R(812, 0, 72, 70, 'fill="#a9abae"'));
+  o.push(`<path d="M837 0V56M859 0V56" stroke="#fff" stroke-width="2" stroke-dasharray="9 7"/>`);
+  o.push(`<circle cx="848" cy="82" r="30" fill="#a9abae"/><circle cx="848" cy="80" r="12" fill="#d7d8da"/><circle cx="848" cy="80" r="5" fill="#a9abae"/>`);
+  o.push(`<g class="L-label">`);
+  o.push(tx(440, 79, LANG === 'id' ? 'Jl. Abu Ayyub Al-Anshari' : 'Abu Ayyub Al-Ansari Road', 13, `font-weight="700" text-anchor="middle" fill="#222" ${HALO}`));
+  o.push(lines(848, 34, LANG === 'id' ? ['Jl. Al-Hasan', 'bin Ali'] : ['Al-Hasan ibn Ali', 'Road'], 9.5, 12, `font-weight="700" text-anchor="middle" fill="#222" ${HALO}`));
+  o.push(`</g>`);
+  // King Fahd
+  o.push(R(700, 1322, 70, 32, 'fill="#a9abae"') + `<path d="M735 1324V1354" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/>`);
+  o.push(tx(735, 1312, LANG === 'id' ? 'Jl. Raja Fahd' : 'King Fahd Road', 17, `class="L-label" font-weight="700" text-anchor="middle" fill="#333"`));
+  // King Abdulaziz
+  o.push(R(0, 722, 40, 70, 'fill="#a9abae"') + `<path d="M0 745H40M0 769H40" stroke="#fff" stroke-width="2" stroke-dasharray="9 6"/>`);
+  o.push(`<text class="L-label" transform="translate(54 775) rotate(90)" font-size="17" font-weight="700" text-anchor="middle" fill="#333">${esc(LANG === 'id' ? 'Jl. Raja Abdulaziz' : 'King Abdulaziz Road')}</text>`);
+
+  /* ---------- Gedung di utara jalan (atas peta) ---------- */
+  const B = [
+    ['lostfound', 370, 130, T(['Barang', 'Hilang'], ['Lost and', 'Found']), 'i-lost', T('Barang Hilang (Lost & Found)', 'Lost and Found'), T('Kantor barang hilang dan temuan, di seberang Jl. Abu Ayyub Al-Anshari dekat gerbang 365–366.', 'Lost & found office across Abu Ayyub Al-Ansari Road, near gates 365–366.')],
+    ['svc1', 525, 127, T(['Gedung Layanan'], ['Services Building']), null, T('Gedung Layanan', 'Services Building'), T('Gedung layanan di sisi selatan, dekat gerbang 367–368.', 'Services building on the south side, near gates 367–368.')],
+    ['svc2', 675, 127, T(['Gedung Layanan'], ['Services Building']), null, T('Gedung Layanan', 'Services Building'), T('Gedung layanan di sisi selatan, dekat gerbang 369–370.', 'Services building on the south side, near gates 369–370.')],
+    ['safiyah', 898, 132, T(['Pusat Kesehatan', 'As-Safiyah'], ['As-Safiyah', 'Health Center']), 'i-crescent', T('Pusat Kesehatan As-Safiyah', 'As-Safiyah Health Center'), T('Pusat kesehatan di sisi selatan, dekat gerbang 303–305.', 'Health center on the south side, near gates 303–305.')],
+    ['museum', 1052, 128, T(['Museum Internasional', 'Sirah Nabawiyah'], ['International Museum', 'of the Prophet’s Biography']), null, T('Museum Internasional Sirah Nabawiyah', "International Museum of the Prophet's Biography"), T('Museum tentang perjalanan hidup Nabi ﷺ, dekat gerbang 306–307.', "Museum on the life of the Prophet ﷺ, near gates 306–307.")],
+    ['expo', 1203, 127, T(['Pameran Perluasan', 'Masjid Nabawi'], ['Prophet’s Mosque', 'Expansion Exhibition']), null, T('Pameran Perluasan Masjid Nabawi', "The Prophet's Mosque Expansion Exhibition"), T('Pameran sejarah perluasan Masjid Nabawi, dekat gerbang 308.', "Exhibition on the history of the mosque's expansions, near gate 308.")],
+  ];
+  B.forEach(([id, x, w, lab, icon, title, desc]) => {
+    const ls = L(lab);
+    const hasI = !!icon;
+    const cx = x + (hasI ? (w - 44) / 2 : w / 2);
+    let g = R(x, 108, w, 55, `rx="3" fill="${C.brown}"`);
+    const avail = w - (hasI ? 50 : 12), longest = Math.max(...ls.map((t) => t.length));
+    const fs = Math.min(12.5, avail / (longest * 0.56));
+    g += lines(cx, ls.length > 1 ? 132 : 140, ls, fs, fs + 3, 'text-anchor="middle" fill="#fff" font-weight="600"');
+    if (hasI) g += (icon === 'i-crescent' ? `<circle cx="${x + w - 24}" cy="135" r="20" fill="#fff"/>` : '') + use(icon, x + w - 24, 135, icon === 'i-crescent' ? 34 : 36);
+    o.push(hot(id, 'service', title, desc, x + w / 2, 135, g, 'L-service'));
+  });
+
+  /* ---------- Area barat (kanan peta) ---------- */
+  o.push(`<path d="M1396 98V438H1975V0M1396 98 1500 0M1560 0 1625 98Q1640 108 1660 98L1840 0" fill="none" stroke="#9c9ea2" stroke-width="2" stroke-dasharray="12 9"/>`);
+  // Quba
+  o.push(R(1478, 296, 30, 350, 'fill="url(#pCobble)"'));
+  o.push(`<g class="L-label">` + tx(1430, 200, '↑ ↑ ↑', 15, `text-anchor="middle" fill="${C.south}" font-weight="700"`) +
+    lines(1430, 225, LANG === 'id' ? ['Jl. Quba'] : ['Quba', 'Avenue'], 17, 22, `text-anchor="middle" fill="${C.south}" font-weight="600"`) + `</g>`);
+  // As-Salam road
+  o.push(`<path d="M1462 450H1620V522H1462A36 36 0 0 1 1462 450Z" fill="#c5c6c8"/>`);
+  o.push(`<circle cx="1456" cy="486" r="13" fill="#d9dadb"/><circle cx="1456" cy="486" r="6" fill="#bdbec0"/>`);
+  o.push(`<path d="M1520 466H1620M1520 506H1620" stroke="#fff" stroke-width="2" stroke-dasharray="11 7"/>`);
+  for (let i = 0; i < 7; i++) o.push(R(1480, 456 + i * 9, 26, 4, 'fill="#fff"'));
+  o.push(tx(1565, 491, LANG === 'id' ? 'Jl. As-Salam' : 'As-Salam Road', 14, `class="L-label" text-anchor="middle" fill="#333" font-weight="600" ${HALO}`));
+  // Ghamama
+  const gx = 1518, gy = 150;
+  o.push(`<circle cx="${gx}" cy="${gy}" r="58" fill="none" stroke="#e6e6e6" stroke-width="2"/><circle cx="${gx}" cy="${gy}" r="38" fill="#e8e9ea"/>`);
+  for (let a = 200; a <= 520; a += 32) { const r = 58, ang = a * Math.PI / 180; o.push(use('i-tree', gx + r * Math.cos(ang), gy + r * Math.sin(ang), 11)); }
+  o.push(hot('ghamama', 'landmark', T('Masjid Al-Ghamamah', 'Al-Ghamama Mosque'),
+    T('Masjid bersejarah tempat Nabi ﷺ melaksanakan shalat Id dan shalat istisqa. Di barat daya Masjid Nabawi.', 'Historic mosque where the Prophet ﷺ prayed the Eid and rain prayers. Southwest of the Prophet\'s Mosque.'),
+    gx, gy, use('i-mosque', gx, gy - 10, 30) + lines(gx, gy + 14, LANG === 'id' ? ['Masjid', 'Al-Ghamamah'] : ['Al-Ghamama', 'Mosque'], 9, 11, 'text-anchor="middle" fill="#2d5a7b" font-weight="600"'), 'L-label'));
+  o.push(`<circle cx="1585" cy="258" r="24" fill="none" stroke="#e6e6e6" stroke-width="2"/>`);
+  o.push(hot('abubakr', 'landmark', T('Masjid Abu Bakar Ash-Shiddiq', 'Abu Bakr As-Siddiq Mosque'),
+    T('Masjid bersejarah di dekat Masjid Al-Ghamamah, sisi barat daya.', 'Historic mosque near Al-Ghamama Mosque, southwest side.'),
+    1585, 262, use('i-mosque', 1585, 258, 26) + lines(1585, 286, LANG === 'id' ? ['Masjid Abu Bakar', 'Ash-Shiddiq'] : ['Abu Bakr As-Siddiq', 'Mosque'], 9, 11, `text-anchor="middle" fill="#2d5a7b" ${HALO}`), 'L-label'));
+  o.push(R(1546, 386, 78, 40, 'fill="none" stroke="#e1e1e1" stroke-width="2"'));
+  o.push(hot('ali', 'landmark', T('Masjid Ali bin Abi Thalib', 'Ali ibn Abi Talib Mosque'),
+    T('Masjid bersejarah di barat Masjid Nabawi, dekat Jl. As-Salam.', 'Historic mosque west of the Prophet\'s Mosque, near As-Salam Road.'),
+    1600, 412, use('i-mosque', 1605, 410, 26) + lines(1560, 410, LANG === 'id' ? ['Masjid', 'Ali bin Abi Thalib'] : ['Mosque', 'Ali ibn Abi Talib'], 8.5, 11, `text-anchor="end" fill="#2d5a7b" ${HALO}`), 'L-label'));
+  o.push(hot('gab', 'service', T('Gedung Otoritas Umum', 'General Authority Building'),
+    T('Gedung Otoritas Umum Urusan Masjidil Haram & Masjid Nabawi.', 'General Authority for the Affairs of the Two Holy Mosques building.'),
+    1433, 380, R(1401, 328, 64, 102, `rx="5" fill="${C.brown}"`) + lines(1433, 366, LANG === 'id' ? ['Gedung', 'Otoritas', 'Umum'] : ['General', 'Authority', 'Building'], 11.5, 15, 'text-anchor="middle" fill="#fff" font-weight="600"'), 'L-service'));
+  o.push(hot('salam-museum', 'landmark', T('Museum As-Salam', 'As-Salam Museum'),
+    T('Museum di sisi barat, dekat Jl. As-Salam.', 'Museum on the west side, near As-Salam Road.'),
+    1433, 588, R(1401, 537, 64, 103, 'rx="5" fill="#e4dacb"') + lines(1433, 584, LANG === 'id' ? ['Museum', 'As-Salam'] : ['As-Salam', 'Museum'], 11.5, 15, 'text-anchor="middle" fill="#9a8466" font-weight="600"'), 'L-label'));
+  // Pelataran barat perluasan Saudi III
+  o.push(R(1400, 645, 585, 625, 'fill="#d5d6d8"'));
+  o.push(R(1420, 675, 180, 67, 'fill="#fff"') + R(1420, 765, 180, 145, 'fill="#fff"') + R(1420, 932, 180, 140, 'fill="#fff"'));
+  o.push(`<path d="M1420 1098 1636 1200V1248H1420Z" fill="#fff"/>`);
+  o.push(R(1622, 675, 14, 573, 'fill="#fff"'));
+  o.push(lines(1510, 820, LANG === 'id' ? ['Pelataran Barat', 'Perluasan Saudi III'] : ['Western Courtyard', 'of the Third Saudi', 'Expansion'], 17, 23, 'class="L-label" text-anchor="middle" fill="#55585c" font-weight="600"'));
+  o.push(hot('saqifah', 'landmark', T("Saqifah Bani Sa'idah", "Saqifah Bani Sa'idah"),
+    T("Tempat bersejarah di mana Abu Bakar Ash-Shiddiq dibaiat sebagai khalifah. Kini berupa taman di barat laut Masjid Nabawi.", "Historic site where Abu Bakr As-Siddiq was pledged allegiance as caliph; now a garden northwest of the mosque."),
+    1560, 1035, `<path d="M1512 978H1588Q1598 978 1602 988L1640 1094Q1642 1104 1632 1102L1522 1066Q1512 1062 1512 1052Z" fill="#dfe8d8" stroke="#8a9a88" stroke-width="1.5"/>` +
+    lines(1560, 1030, ["Saqifah", "Bani Sa'idah"], 13, 17, 'text-anchor="middle" fill="#3b4a3a" font-weight="600"'), 'L-label'));
+
+  /* ---------- Strip warna sisi (di luar dinding) ---------- */
+  o.push(R(333, 166, 952, 30, 'fill="url(#gS)"'));
+  o.push(R(1285, 166, 70, 30, 'fill="url(#gSW)"'));
+  o.push(R(1354, 198, 32, 236, 'fill="url(#gSWr)"'));
+  o.push(R(1354, 434, 32, 832, 'fill="url(#gW)"'));
+  o.push(R(118, 1267, 1236, 28, 'fill="url(#gN)"'));
+  o.push(R(300, 198, 33, 365, 'fill="url(#gE)"'));
+  o.push(R(84, 678, 34, 588, 'fill="url(#gE)"'));
+  o.push(`<path d="M118 678 225 640 298 625 333 563 333 545 290 600 210 622 100 660Z" fill="#dbe9f6" opacity=".8"/>`);
+
+  /* ---------- Lantai pelataran ---------- */
+  const COURT = '333,198 1352,198 1352,1265 804,1265 804,1228 665,1228 665,1265 118,1265 118,678 225,640 298,625 333,563';
+  o.push(`<polygon points="${COURT}" fill="#eceef0"/>`);
+  o.push(tiles());
+
+  // Plaza sekitar masjid (garis putus-putus)
+  o.push(`<path d="M340 470H1160V1082H297V632L340 590Z" fill="#fbfbfa" stroke="#9fa2a6" stroke-width="2" stroke-dasharray="12 8"/>`);
+  o.push(`<path d="M333 563 340 590" stroke="#fbfbfa" stroke-width="2"/>`);
+
+  /* ---------- Bangunan masjid ---------- */
+  const half = [[737, 514], [648, 514], [648, 607], [527, 607], [527, 594], [462, 594], [462, 607], [372, 607], [345, 632], [345, 664], [351, 664], [351, 728], [345, 728], [345, 766], [372, 766], [372, 800], [345, 800], [345, 858], [366, 858], [366, 880], [345, 880], [345, 1004], [368, 1027], [428, 1027], [428, 1046], [468, 1046], [468, 1040], [498, 1040], [498, 1046], [540, 1046], [540, 1027], [690, 1027], [690, 1048], [722, 1048], [722, 1042], [737, 1042]];
+  const mirror = half.slice(1, -1).reverse().map(([x, y]) => [1474 - x, y]);
+  const outline = half.concat(mirror);
+  // pastikan Masjid Lama simetris di 648..826
+  const MOSQUE = outline.map((p) => p.join(',')).join(' ');
+  o.push(`<polygon points="${MOSQUE}" fill="#ffffff"/>`);
+
+  // area wanita (pink)
+  o.push(`<g class="L-label">`);
+  o.push(R(248, 830, 380, 295, `fill="${C.pink}" opacity=".62" stroke="${C.pinkLine}" stroke-width="1.5"`));
+  o.push(R(945, 822, 262, 303, `fill="${C.pink}" opacity=".62" stroke="${C.pinkLine}" stroke-width="1.5"`));
+  o.push(`</g>`);
+
+  // Perluasan Saudi I
+  o.push(R(628, 607, 220, 255, 'fill="none" stroke="#c9cbce" stroke-width="2"'));
+  o.push(`<path d="M660 612V695H654V785H662V812H702V806H772V812H812V785H820V695H814V612" fill="none" stroke="#8d9094" stroke-width="2"/>`);
+  o.push(R(685, 617, 105, 75, 'fill="url(#pSahn)" stroke="#4d4f53" stroke-width="3.5"'));
+  o.push(R(685, 727, 105, 75, 'fill="url(#pSahn)" stroke="#4d4f53" stroke-width="3.5"'));
+  o.push(R(630, 610, 20, 72, 'fill="#fff" stroke="#8d9094" stroke-width="1.5"'));
+  o.push(hot('hearing', 'access', T('Area Shalat Tunarungu & Tunawicara', 'Prayer Area for the Speech & Hearing Impaired'),
+    T('Area shalat khusus bagi jamaah dengan gangguan pendengaran & bicara, di atap sisi barat (akses dekat pintu 1–4).', 'Dedicated prayer area for people with speech and hearing impairments, on the western roof (access near doors 1–4).'),
+    845, 660, R(826, 610, 18, 72, 'fill="url(#pHatch)" stroke="#8d9094" stroke-width="1"') + `<circle cx="850" cy="662" r="13" fill="#fff"/>` + use('i-ear', 850, 662, 24), 'L-access'));
+  // Kubah bergerak
+  [[450, 498, 546], [917, 965, 1012]].forEach((xs) => [652, 747, 850, 945].forEach((y) => xs.forEach((x) => o.push(use('i-dome', x, y, 36)))));
+  [687, 735, 782].forEach((x) => o.push(use('i-dome', x, 945, 36)));
+  o.push(hot('info-pt', 'service', T('Titik Informasi', 'Information Point'),
+    T('Titik bantuan/informasi di bagian utara Perluasan Saudi I.', 'Help / information point at the north of the First Saudi Expansion.'),
+    770, 852, use('i-info', 770, 852, 15), 'L-service'));
+
+  // Masjid Lama
+  o.push(R(700, 537, 46, 64, 'fill="#dcebc6"'));
+  o.push(hot('hujrah', 'landmark', T('Makam Nabi ﷺ (Al-Hujrah An-Nabawiyah)', "The Prophet's ﷺ Chamber (Al-Hujrah)"),
+    T('Makam Rasulullah ﷺ bersama Abu Bakar dan Umar رضي الله عنهما, tepat di bawah Kubah Hijau. Jalur ziarah (salam) masuk dari Pintu Salam di pelataran selatan dan keluar lewat pintu 40/41 (Bab Jibril / Bab Al-Baqi\').',
+      'Resting place of the Prophet ﷺ with Abu Bakr and Umar, beneath the Green Dome. The visitation (salam) route enters from the Salam entrance in the Southern Courtyard and exits via doors 40/41 (Bab Jibril / Bab Al-Baqi\').'),
+    680, 556, `<rect x="660" y="537" width="40" height="40" fill="#e4efd8"/>` + use('i-hujrah', 680, 556, 34), 'L-label'));
+  o.push(hot('rawdah', 'landmark', T('Raudhah (Ar-Raudhah Asy-Syarifah)', 'The Rawdah (Ar-Rawdah Ash-Sharifah)'),
+    T('"Di antara rumahku dan mimbarku adalah taman di antara taman-taman surga." Kunjungan Raudhah wajib memakai izin/jadwal dari aplikasi Nusuk. Pintu masuk Raudhah (pria & wanita) ada di sisi timur, dekat pintu 37–38.',
+      '"Between my house and my pulpit is a garden from the gardens of Paradise." A Rawdah visit requires a permit / time slot from the Nusuk app. The Rawdah entrance (men & women) is on the east side, near doors 37–38.'),
+    722, 568, use('i-rawdahtile', 722, 569, 46), 'L-label'));
+  o.push(lines(786, 552, LANG === 'id' ? ['Masjid', 'Lama'] : ['The Old', 'Mosque'], 15, 19, 'class="L-label" text-anchor="middle" fill="#3d4044" font-weight="600"'));
+
+  // Dinding masjid
+  o.push(`<polygon points="${MOSQUE}" fill="none" stroke="${C.wall}" stroke-width="5" stroke-linejoin="miter"/>`);
+  // Perpustakaan (barat)
+  o.push(hot('library', 'service', T('Perpustakaan Masjid Nabawi', 'Library of Al-Masjid An-Nabawi'),
+    T('Perpustakaan Masjid Nabawi di sisi barat (dekat pintu 11–14), juga ada akses di sisi timur dekat pintu 23–24.', 'Library of the Prophet\'s Mosque on the west side (near doors 11–14); there is also access on the east side near doors 23–24.'),
+    1105, 930, R(1092, 852, 26, 158, 'fill="url(#pHatch)" stroke="#8d9094" stroke-width="1"') +
+    `<text transform="translate(1108 931) rotate(90)" font-size="9" text-anchor="middle" fill="#222" font-weight="700">${esc(LANG === 'id' ? 'Perpustakaan Masjid Nabawi' : 'Library of Al-Masjid An-Nabawi')}</text>` + use('i-books', 1093, 896, 22), 'L-service'));
+
+  /* ---------- Garis "sejajar imam" & pintu Raudhah ---------- */
+  o.push(`<g class="L-label"><path d="M345 538H550M602 538H640M830 538H1156" stroke="${C.south}" stroke-width="1.6" stroke-dasharray="7 5"/>`);
+  o.push(tx(470, 542, LANG === 'id' ? 'Sejajar dengan Imam' : 'In line with the Imam', 11.5, `text-anchor="middle" fill="${C.south}" font-weight="600" ${HALO}`));
+  o.push(tx(985, 542, LANG === 'id' ? 'Sejajar dengan Imam' : 'In line with the Imam', 11.5, `text-anchor="middle" fill="${C.south}" font-weight="600" ${HALO}`));
+  o.push(`</g>`);
+  o.push(`<circle cx="576" cy="554" r="36" fill="url(#gGlow)"/>`);
+  o.push(hot('rawdah-entry', 'landmark', T('Pintu Masuk Raudhah (Pria & Wanita)', 'Entrance to the Rawdah (Men & Women)'),
+    T('Titik masuk antrean Raudhah untuk pria dan wanita (sesuai jadwal Nusuk). Terletak di sisi timur, antara pintu 37 dan 38. Siapkan izin Nusuk sebelum mengantre.', 'Queue entrance to the Rawdah for men and women (per Nusuk slot). Located on the east side between doors 37 and 38. Have your Nusuk permit ready.'),
+    576, 554, use('i-rawdah', 576, 554, 40) + lines(576, 507, LANG === 'id' ? ['Pintu Masuk Raudhah', 'untuk Pria & Wanita'] : ['Entrance to the Rawdah', 'for Men and Women'], 10, 13, `text-anchor="middle" fill="#222" font-weight="700" ${HALO}`), 'L-label'));
+
+  /* ---------- Jalur Salam (ziarah) ---------- */
+  o.push(`<path d="M668 326H800V392H668Z" fill="url(#gVisit)"/>`);
+  o.push(R(800, 326, 58, 22, 'fill="#e2d92a"'));
+  o.push(`<g fill="#fff" font-size="15" font-weight="700" text-anchor="middle">` + [[836, 343], [784, 348], [784, 366], [784, 384]].map(([x, y]) => `<text x="${x}" y="${y}">←</text>`).join('') + `</g>`);
+  let badge = '';
+  for (let i = 0; i < 24; i++) { const a = i * 15 * Math.PI / 180; badge += `<circle cx="${(727 + 29 * Math.cos(a)).toFixed(1)}" cy="${(360 + 29 * Math.sin(a)).toFixed(1)}" r="5" fill="#1f5a2c"/>`; }
+  o.push(hot('salam-entry', 'landmark', T('Pintu Masuk Salam kepada Nabi ﷺ (Pria)', 'Entrance to Offer Salam upon the Prophet ﷺ (Men)'),
+    T('Jalur ziarah untuk mengucapkan salam kepada Rasulullah ﷺ, Abu Bakar dan Umar. Masuk dari Pelataran Selatan di sekitar toilet 205 (gerbang terdekat 301–303), berjalan menyusuri sisi kiblat, lalu keluar melalui Bab Al-Baqi\' (41)/Bab Jibril (40).',
+      'Visitation route to greet the Prophet ﷺ, Abu Bakr and Umar. Enter from the Southern Courtyard by restroom 205 (nearest gates 301–303), walk along the qiblah side and exit via Bab Al-Baqi\' (41) / Bab Jibril (40).'),
+    727, 360, badge + `<circle cx="727" cy="360" r="28" fill="#1f5a2c"/>` + lines(727, 353, LANG === 'id' ? ['Pintu Masuk', 'Salam kepada', 'Nabi ﷺ'] : ['Entrance for Men', 'to Offer Salam', 'upon the Prophet'], 7.4, 9.2, 'text-anchor="middle" fill="#fff" font-weight="700"'), 'L-label'));
+
+  /* ---------- Dinding pelataran + gerbang ---------- */
+  o.push(`<polygon points="${COURT}" fill="none" stroke="${C.wall}" stroke-width="5"/>`);
+  GATES.forEach(([n, x, y, wx, wy, rot, side]) => {
+    o.push(`<g transform="translate(${wx} ${wy}) rotate(${rot})"><path d="M-12 0H12" stroke="#fff" stroke-width="8"/><path d="M-12 1Q-6 -9 0 1Q6 -9 12 1" fill="#fff" stroke="#8d9094" stroke-width="1.3"/></g>`);
+  });
+
+  /* ---------- Blok toilet & parkir ---------- */
+  o.push(restrooms());
+
+  /* ---------- Fasilitas di dalam/sekitar masjid ---------- */
+  const ACC = [
+    ['esc', 387, 612, -1], ['esc', 1087, 612, 1], ['esc', 372, 822, -1], ['esc', 1100, 820, 1], ['esc', 389, 1016, -1], ['esc', 1080, 1016, 1],
+  ];
+  ACC.forEach(([k, x, y, f], i) => {
+    o.push(hot(`esc-${i + 1}`, 'access', T('Eskalator ke Atap', 'Escalator to the Roof'),
+      T('Eskalator menuju lantai atap masjid (area shalat tambahan saat ramai).', 'Escalator up to the mosque roof (extra prayer space at peak times).'),
+      x, y, `<circle cx="${x}" cy="${y}" r="14" fill="#fff" opacity=".9"/>` + `<g transform="translate(${x} ${y}) scale(${f} 1) translate(${-x} ${-y})">${use('i-esc', x, y, 26)}</g>`, 'L-access'));
+  });
+  const WHEEL = [[497, 610], [365, 652], [365, 982], [500, 1026], [965, 611], [1100, 650], [965, 1030]];
+  WHEEL.forEach(([x, y], i) => o.push(hot(`ramp-${i + 1}`, 'access', T('Akses Kursi Roda', 'Wheelchair Access'),
+    T('Pintu dengan jalur landai untuk kursi roda.', 'Entrance with a ramp for wheelchairs.'), x, y,
+    `<circle cx="${x}" cy="${y}" r="15" fill="#fff" opacity=".9"/>` + use('i-ramp', x, y, 26, `style="color:${C.wheel}"`), 'L-access')));
+  [[362, 746], [1102, 746]].forEach(([x, y], i) => o.push(hot(`lift-${i + 1}`, 'access', T('Lift ke Atap', 'Elevator to the Roof'),
+    T('Lift menuju atap masjid — cocok untuk lansia dan pengguna kursi roda.', 'Elevator to the mosque roof — suitable for the elderly and wheelchair users.'), x, y, use('i-lift', x, y, 24), 'L-access')));
+  [[428, 1022], [1034, 1020], [1270, 220], [155, 1236]].forEach(([x, y], i) => o.push(hot(`wdist-${i + 1}`, 'service', T('Lokasi Peminjaman Kursi Roda', 'Wheelchair Distribution Location'),
+    T('Tempat peminjaman/penyaluran kursi roda bagi jamaah yang membutuhkan.', 'Wheelchair lending / distribution point for those who need one.'), x, y, use('i-wdist', x, y, 26), 'L-service')));
+  o.push(hot('library-e', 'service', T('Perpustakaan (akses timur)', 'Library (east access)'),
+    T('Akses perpustakaan di sisi utara-timur, dekat pintu 23–24.', 'Library access on the north-east side near doors 23–24.'), 566, 1022, use('i-books', 566, 1022, 24), 'L-service'));
+  o.push(hot('zamzam', 'service', T('Lokasi Isi Air Zamzam', 'Zamzam Filling Location'),
+    T('Tempat mengisi air Zamzam (bawa botol sendiri). Di sudut barat daya pelataran, dekat gerbang 309–310.', 'Zamzam water filling point (bring your own bottle). In the southwest corner of the courtyard near gates 309–310.'),
+    1325, 214, use('i-drops', 1338, 210, 20) + lines(1322, 214, LANG === 'id' ? ['Isi Air', 'Zamzam'] : ['Zamzam', 'Filling', 'Location'], 7.5, 9, 'text-anchor="middle" fill="#1d6db3" font-weight="600"'), 'L-service'));
+  [[403, 240, 'r', 375], [802, 1226, 'l', 778]].forEach(([x, y, side, lx], i) => o.push(hot(`hajj-${i + 1}`, 'service', T('Pusat Layanan Haji & Umrah', 'Hajj and Umrah Services Center'),
+    T('Pusat layanan & informasi untuk jamaah haji dan umrah.', 'Service & information center for Hajj and Umrah pilgrims.'), x, y,
+    use('i-hajj', x, y, 20) + lines(side === 'r' ? lx : lx, side === 'r' ? 236 : 1212, LANG === 'id' ? ['Pusat Layanan', 'Haji & Umrah'] : ['Hajj and Umrah', 'Services Center'], 8.5, 10.5, `text-anchor="${side === 'r' ? 'middle' : 'middle'}" fill="#333" font-weight="600" ${HALO}`), 'L-service')));
+  [[785, 207], [1058, 1250]].forEach(([x, y], i) => o.push(hot(`gsc-${i + 1}`, 'service', T('Pusat Layanan Umum', 'General Services Center'),
+    T('Kantor layanan umum masjid.', 'General services office of the mosque.'), x, y,
+    R(x - 26, y - 8, 52, 16, 'rx="3" fill="#4a4c50"') + lines(x, y - 1.5, LANG === 'id' ? ['Pusat Layanan', 'Umum'] : ['General Services', 'Center'], 5.6, 6.4, 'text-anchor="middle" fill="#fff"'), 'L-service')));
+  o.push(hot('nursery', 'service', T('Penitipan Anak', "Children's Nursery"),
+    T('Tempat penitipan anak di Pelataran Utara, dekat gerbang 339–340.', "Children's nursery in the Northern Courtyard near gates 339–340."), 333, 1250,
+    R(307, 1241, 52, 18, 'rx="3" fill="#4a4c50"') + lines(333, 1248, LANG === 'id' ? ['Penitipan', 'Anak'] : ["Children's", 'Nursery'], 6.2, 7.2, 'text-anchor="middle" fill="#fff"'), 'L-service'));
+  // pintu masuk wanita ke Masjid Lama
+  [[314, 772, 'l'], [735, 1100, 'b']].forEach(([x, y, p], i) => o.push(hot(`wentry-${i + 1}`, 'landmark', T('Pintu Masuk Wanita ke Masjid Lama', 'Entrance to the Old Mosque for Women'),
+    T('Jalur masuk khusus wanita menuju area Masjid Lama / Raudhah sesuai jadwal.', 'Women-only entrance route to the Old Mosque / Rawdah area per schedule.'), x, y,
+    use('i-arches', x, y, 30) + (p === 'l'
+      ? lines(x, y + 16, LANG === 'id' ? ['Pintu masuk wanita', 'ke Masjid Lama'] : ['Entrance to the', 'old mosque for women'], 7, 8.4, `text-anchor="middle" fill="#333" ${HALO}`)
+      : lines(x, y + 16, LANG === 'id' ? ['Pintu masuk wanita ke Masjid Lama'] : ['Entrance to the old mosque', 'for women'], 8.5, 9.5, `text-anchor="middle" fill="#333" ${HALO}`)), 'L-label')));
+
+  /* ---------- Label area ---------- */
+  const big = `font-weight="700" fill="#4a4d52" text-anchor="middle" ${HALO}`;
+  const AREA = [
+    ['a-south', 912, 286, T(['Pelataran', 'Selatan'], ['Southern', 'Courtyard']), 25, SIDE.south, T('Pelataran sisi kiblat (selatan). Pintu masuk ziarah salam & banyak toilet pria (201–210). Gerbang 301–308 & 365–370.', 'Qiblah-side (south) courtyard. Salam visitation entrance and many men\'s restrooms (201–210). Gates 301–308 & 365–370.')],
+    ['a-west', 1248, 728, T(['Pelataran', 'Barat'], ['Western', 'Courtyard']), 25, SIDE.west, T('Pelataran sisi barat. Toilet 211–218, gerbang 314–327.', 'West-side courtyard. Restrooms 211–218, gates 314–327.')],
+    ['a-east', 212, 975, T(['Pelataran', 'Timur'], ['Eastern', 'Courtyard']), 25, SIDE.east, T('Pelataran sisi timur, berbatasan dengan Pemakaman Baqi\'. Toilet 231–236, gerbang 344–364.', 'East-side courtyard bordering Al-Baqi\'. Restrooms 231–236, gates 344–364.')],
+    ['a-north', 735, 1152, T(['Pelataran', 'Utara'], ['Northern', 'Courtyard']), 25, SIDE.north, T('Pelataran sisi utara menghadap Jl. Raja Fahd. Toilet 219–230, gerbang 328–343.', 'North-side courtyard facing King Fahd Road. Restrooms 219–230, gates 328–343.')],
+  ];
+  AREA.forEach(([id, x, y, lab, size, title, desc]) => o.push(hot(id, 'area', title, desc, x, y, lines(x, y, L(lab), size, size * 1.25, big), 'L-label')));
+  const mid = `fill="#4a4d52" text-anchor="middle" font-weight="600" ${HALO}`;
+  const AREA2 = [
+    [497, 708, T('Perluasan Timur', 'Eastern Expansion'), T('Perluasan Saudi II sisi timur (shalat pria). Pintu 28–38.', 'Second Saudi expansion, east side (men\'s prayer). Doors 28–38.')],
+    [963, 708, T('Perluasan Barat', 'Western Expansion'), T('Perluasan Saudi II sisi barat (shalat pria). Pintu 5–14.', 'Second Saudi expansion, west side (men\'s prayer). Doors 5–14.')],
+    [736, 710, T('Perluasan Saudi I', 'First Saudi Expansion'), T('Perluasan Saudi pertama (1955) dengan dua halaman berpayung.', 'First Saudi expansion (1955) with two umbrella-covered courtyards.')],
+    [736, 990, T('Perluasan Utara', 'Northern Expansion'), T('Perluasan sisi utara. Pintu 18–23 (termasuk Gerbang Raja Fahd).', 'North-side expansion. Doors 18–23 (incl. King Fahd Gate).')],
+  ];
+  AREA2.forEach(([x, y, lab, desc], i) => o.push(hot(`a2-${i}`, 'area', lab, desc, x, y, tx(x, y, L(lab), 15, mid), 'L-label')));
+  const wl = `fill="${C.women}" text-anchor="middle" font-weight="700" ${HALO}`;
+  o.push(hot('w-east', 'area', T('Area Shalat Wanita (Timur)', "Women's Eastern Section"),
+    T('Area shalat khusus wanita sisi timur. Akses melalui pintu 24–31 dan Pelataran Wanita Timur.', "Women's prayer section, east side. Access via doors 24–31 and the Women's Eastern Courtyard."), 497, 912,
+    use('i-woman', 497, 885, 28, `style="color:${C.women}"`) + tx(497, 917, LANG === 'id' ? 'Area Wanita Timur' : "Women's Eastern Section", 13.5, wl), 'L-label'));
+  o.push(hot('w-west', 'area', T('Area Shalat Wanita (Barat)', "Women's Western Section"),
+    T('Area shalat khusus wanita sisi barat. Akses melalui pintu 11–17 dan Pelataran Wanita Barat.', "Women's prayer section, west side. Access via doors 11–17 and the Women's Western Courtyard."), 1018, 912,
+    use('i-woman', 1018, 885, 28, `style="color:${C.women}"`) + tx(1018, 917, LANG === 'id' ? 'Area Wanita Barat' : "Women's Western Section", 13.5, wl), 'L-label'));
+  o.push(lines(348, 1064, LANG === 'id' ? ['Pelataran Wanita', 'Timur'] : ["Women's Eastern", 'Courtyard'], 12.5, 15, `class="L-label" ${wl}`));
+  o.push(lines(1104, 1064, LANG === 'id' ? ['Pelataran Wanita', 'Barat'] : ["Women's Western", 'Courtyard'], 12.5, 15, `class="L-label" ${wl}`));
+
+  /* ---------- Nomor pintu masjid ---------- */
+  DOORS.forEach(([n, x, y]) => {
+    const name = DOOR_NAMES[n];
+    const g = R(x - 10, y - 7.5, 20, 15, `rx="2" fill="${C.door}"`) + tx(x, y + 4.2, n, 10.5, 'text-anchor="middle" fill="#fff" font-weight="700"');
+    o.push(hot(`door-${n}`, 'door', T(`Pintu ${n}` + (name ? ` — ${name.id}` : ''), `Door ${n}` + (name ? ` — ${name.en}` : '')), doorSide(n), x, y, g, 'L-door', n));
+  });
+  /* ---------- Nomor gerbang pelataran ---------- */
+  GATES.forEach(([n, x, y, wx, wy, rot, side]) => {
+    const r = Math.abs(rot) === 90 || rot === 180 || rot === 0 || rot === -62.01 ? 0 : rot;
+    const g = `<g transform="rotate(${r} ${x} ${y})">` + R(x - 14, y - 8.5, 28, 17, `rx="2" fill="${C[side]}"`) +
+      tx(x, y + 4.6, n, 12, 'text-anchor="middle" fill="#fff" font-weight="700"') + `</g>`;
+    o.push(hot(`gate-${n}`, 'gate', T(`Gerbang ${n}`, `Gate ${n}`),
+      T(`Gerbang ${SIDE[side].id.toLowerCase()} (warna ${({ south: 'hijau', sw: 'ungu', west: 'oranye', north: 'merah', east: 'biru' })[side]}).`,
+        `${SIDE[side].en} gate (${({ south: 'green', sw: 'purple', west: 'orange', north: 'red', east: 'blue' })[side]}).`), x, y, g, 'L-gate', n, side));
+  });
+
+  /* ---------- Branding & legenda ---------- */
+  o.push(brandAndLegend());
+  o.push(`<g id="hl"></g>`);
+  return o.join('');
+}
+
+function hot(id, kind, title, desc, x, y, inner, layer = '', num = null, side = null) {
+  reg(id, { kind, title, desc, x, y, num, side, layer });
+  return `<g class="hot ${layer}" data-id="${id}">${inner}</g>`;
+}
+
+/* ------------------------------ TILES ----------------------------- */
+function tiles() {
+  const o = [];
+  const tile = (x, y, w, h, t) => {
+    const f = t === 'd' ? 'url(#pDia)' : t === 'g' ? 'url(#pGeo)' : '#f4f5f6';
+    o.push(R(x + 2, y + 2, w - 4, h - 4, `fill="${f}" stroke="#d3d5d8" stroke-width="1.2"`));
+    if (t === 'd') o.push(R(x + 5, y + 5, w - 10, h - 10, 'fill="none" stroke="#e3e5e8" stroke-width=".8"'));
+  };
+  const rowSpan = (x0, x1, y0, y1, t, tw = 66) => {
+    const n = Math.max(1, Math.round((x1 - x0) / tw)); const w = (x1 - x0) / n;
+    for (let i = 0; i < n; i++) tile(x0 + i * w, y0, w, y1 - y0, t);
+  };
+  const colSpan = (x0, x1, y0, y1, t, th = 64) => {
+    const n = Math.max(1, Math.round((y1 - y0) / th)); const h = (y1 - y0) / n;
+    for (let i = 0; i < n; i++) tile(x0, y0 + i * h, x1 - x0, h, t);
+  };
+  // Selatan
+  const rowsS = [[208, 262, 'd'], [266, 350, 'g'], [354, 392, 'd'], [396, 426, 'p'], [430, 467, 'd']];
+  const spansS = [[338, 418], [468, 609], [659, 795], [845, 978], [1028, 1162], [1212, 1290], [1292, 1349]];
+  spansS.forEach(([a, b]) => rowsS.forEach(([y0, y1, t], ri) => { if (ri === 4 && a >= 1212) return; if (ri === 3 && a >= 1212) return; rowSpan(a, b, y0, y1, t); }));
+  [443, 634, 820, 1003].forEach((x) => { tile(x - 25, 396, 50, 30, 'p'); tile(x - 25, 430, 50, 37, 'd'); });
+  tile(1187 - 25, 396, 50, 30, 'p');
+  rowSpan(1212, 1349, 396, 426, 'p');
+  // Barat
+  [[1162, 1212, 'd'], [1214, 1284, 'g'], [1286, 1349, 'd']].forEach(([a, b, t]) => [[492, 624], [692, 820], [888, 1016]].forEach(([y0, y1]) => colSpan(a, b, y0, y1, t)));
+  // Utara
+  const rowsN = [[1084, 1126, 'd'], [1128, 1216, 'g'], [1218, 1262, 'd']];
+  const spansN = [[298, 414], [466, 608], [660, 807], [859, 982], [1034, 1161], [1213, 1282]];
+  spansN.forEach(([a, b]) => rowsN.forEach(([y0, y1, t], ri) => {
+    if (ri === 2 && a === 660) return; // plaza pintu Raja Fahd
+    rowSpan(a, b, y0, y1, t);
+  }));
+  rowSpan(660, 807, 1084, 1126, 'p');
+  // Timur
+  [[121, 178, 'd'], [180, 244, 'g'], [246, 296, 'd']].forEach(([a, b, t]) => [[690, 726], [794, 862], [928, 1088], [1156, 1262]].forEach(([y0, y1]) => colSpan(a, b, y0, y1, t)));
+  colSpan(246, 296, 640, 688, 'd');
+  return o.join('');
+}
+
+/* ---------------------------- RESTROOMS --------------------------- */
+function wcTile(x, y, side, g, num) {
+  const col = C[side];
+  let s = R(x - 21, y - 21, 42, 42, 'rx="3" fill="#fff" stroke="#9a9da1" stroke-width="1.2"');
+  s += R(x - 18, y - 18, 36, 36, `rx="2" fill="${col}"`);
+  const ic = (id, cx, cy, sz) => use(id, cx, cy, sz, 'style="color:#fff"');
+  if (g === 'm') s += ic('i-man', x, y - 4, 22);
+  else if (g === 'w') s += ic('i-woman', x, y - 4, 22);
+  else if (g === 'd') s += ic('i-wheel', x, y - 4, 22);
+  else s += ic('i-man', x - 7, y - 4, 18) + ic('i-woman', x + 7, y - 4, 18);
+  s += tx(x, y + 15, 'W.C.', 7.5, 'text-anchor="middle" fill="#fff" font-weight="700"');
+  if (side === 'east') s += tx(x + 13, y - 10, '↕', 8, 'text-anchor="middle" fill="#fff"');
+  return s;
+}
+const numTag = (x, y, side, n) => R(x - 22, y - 11, 44, 22, `rx="2" fill="${C[side]}" stroke="#fff" stroke-width="1.5"`) +
+  tx(x, y + 6.5, n, 17, 'text-anchor="middle" fill="#fff" font-weight="800" letter-spacing="1"');
+const xJoin = (x, y) => `<path d="M${x - 7} ${y - 6} ${x + 7} ${y + 6}M${x + 7} ${y - 6} ${x - 7} ${y + 6}" stroke="#9a9da1" stroke-width="1.5"/>`;
+
+function restrooms() {
+  const o = [];
+  const addWC = (n, g, side, x, y, tileSvg) => {
+    const desc = T(`${G_TXT[g].id} di ${SIDE[side].id}. Ada tempat wudhu; sebagian blok terhubung ke tangga/eskalator menuju toilet & parkir bawah tanah.`,
+      `${G_TXT[g].en} in the ${SIDE[side].en}. Ablution available; some blocks connect via stairs/escalators to underground restrooms & parking.`);
+    o.push(hot(`wc-${n}`, 'wc', T(`Toilet ${n} — ${G_TXT[g].id}`, `Restroom ${n} — ${G_TXT[g].en}`), desc, x, y, tileSvg, 'L-wc', n, side));
+  };
+  const addP = (x, y, side, big = true, box = false) => {
+    let s = '';
+    if (box) s += R(x - 32, y - 20, 64, 40, 'rx="3" fill="#f6f6f7" stroke="#9a9da1" stroke-width="1.2"');
+    s += tx(x, y + 9, 'P', big ? 26 : 22, `text-anchor="middle" fill="${C[side]}" font-weight="800"`);
+    o.push(hot(`p-${side}-${Math.round(x)}-${Math.round(y)}`, 'park', T('Akses Parkir Bawah Tanah', 'Underground Parking Access'),
+      T(`Tangga/eskalator menuju parkir bawah tanah di ${SIDE[side].id}.`, `Stairs/escalator down to the underground parking in the ${SIDE[side].en}.`), x, y, s, 'L-park', null, side));
+  };
+  VSTACKS.forEach(([x, side, [n1, g1], [n2, g2], hasP, P]) => {
+    o.push(R(x - 24, P.wc1 - 24, 48, P.wc2 - P.wc1 + 48, 'rx="3" fill="#f5f5f6" stroke="#9a9da1" stroke-width="1.2"'));
+    o.push(xJoin(x, (P.wc1 + 21 + P.n1 - 11) / 2) + xJoin(x, (P.n2 + 11 + P.wc2 - 21) / 2));
+    addWC(n1, g1, side, x, P.wc1, wcTile(x, P.wc1, side, g1) + numTag(x, P.n1, side, n1));
+    addWC(n2, g2, side, x, P.wc2, wcTile(x, P.wc2, side, g2) + numTag(x, P.n2, side, n2));
+    if (hasP) addP(x, P.p, side);
+  });
+  HPAIRS.forEach(([xl, xr, y, side, [nl, gl], [nr, gr], hasP]) => {
+    const pX = (xl + xr) / 2;
+    o.push(`<path d="M${xl + 21} ${y}H${xr - 21}" stroke="#9a9da1" stroke-width="1.2"/>`);
+    o.push(xJoin(xl + 27, y) + xJoin(xr - 27, y));
+    addWC(nl, gl, side, xl, y, wcTile(xl, y, side, gl) + numTag(xl, y + 31, side, nl));
+    addWC(nr, gr, side, xr, y, wcTile(xr, y, side, gr) + numTag(xr, y + 31, side, nr));
+    if (hasP) addP(pX, y, side, true, true);
+  });
+  EXTRA_P.forEach(([x, y, side]) => addP(x, y, side, true, true));
+  return o.join('');
+}
+
+/* ------------------------ BRANDING & LEGEND ----------------------- */
+function brandAndLegend() {
+  const o = [];
+  // Wordmark & kubah
+  const AR = `text-anchor="middle" fill="${C.gold}" font-family="'Amiri','Noto Naskh Arabic','Scheherazade New','Traditional Arabic',serif" font-weight="700"`;
+  o.push(`<text x="1752" y="186" font-size="52" ${AR}>المسجد</text><text x="1752" y="244" font-size="52" ${AR}>النبوي</text>`);
+  o.push(use('i-dome-hero', 1888, 200, 104));
+  o.push(`<text x="1785" y="286" font-size="26" text-anchor="middle" fill="${C.brand}" font-weight="800" letter-spacing="7">TAIBA MEDINA</text>`);
+  o.push(`<path d="M1652 300H1772M1798 300H1918" stroke="${C.gold}" stroke-width="1.5"/><path d="M1785 294l6 6-6 6-6-6z" fill="${C.gold}"/>`);
+  o.push(tx(1785, 318, LANG === 'id' ? 'Panduan Jamaah di Madinah Al-Munawwarah' : 'Pilgrim guide to Madinah Al-Munawwarah', 12, `text-anchor="middle" fill="#6b7078"`));
+
+  // Panel
+  const PX = 1638, PY = 338, PW = 298;
+  o.push(`<path d="M${PX + 6} ${PY + 970}H${PX + PW + 8}L${PX + PW + 26} ${PY + 945}V${PY + 40}" fill="none" stroke="#9fa2a6" stroke-width="0"/>`);
+  o.push(R(PX - 2, PY - 2, PW + 4, 972, `rx="16" fill="#dcd4c3"`));
+  o.push(R(PX, PY, PW, 968, `rx="14" fill="#faf8f3"`));
+  o.push(`<path d="M${PX} ${PY + 14}A14 14 0 0 1 ${PX + 14} ${PY}H${PX + PW - 14}A14 14 0 0 1 ${PX + PW} ${PY + 14}V${PY + 188}H${PX}Z" fill="${C.brand}"/>`);
+  const tl = LANG === 'id' ? ['Peta', 'Masjid Nabawi', '& Pelatarannya'] : ['Map of', 'Al-Masjid An-Nabawi', '& its Courtyards'];
+  o.push(tx(PX + PW / 2, PY + 46, tl[0], 28, 'text-anchor="middle" fill="#fff" font-weight="700"'));
+  o.push(tx(PX + PW / 2, PY + 88, tl[1], LANG === 'id' ? 34 : 26, 'text-anchor="middle" fill="#fff" font-weight="800"'));
+  o.push(tx(PX + PW / 2, PY + 126, tl[2], 24, `text-anchor="middle" fill="#e7cf9f" font-weight="600"`));
+  o.push(tx(PX + PW / 2, PY + 160, LANG === 'id' ? 'Arah atas peta = Kiblat (Selatan)' : 'Top of map = Qiblah (South)', 12.5, 'text-anchor="middle" fill="#cfe3d9"'));
+  o.push(`<path d="M${PX + 60} ${PY + 172}H${PX + PW - 60}" stroke="${C.gold}" stroke-width="1"/>`);
+
+  // Warna sisi
+  o.push(tx(PX + 14, PY + 212, LANG === 'id' ? 'Warna sisi pelataran (gerbang & toilet):' : 'Side colours (gates & restrooms):', 12, 'fill="#444" font-weight="600"'));
+  const pills = [['south', T('Selatan', 'South')], ['sw', T('Barat Daya', 'Southwest')], ['east', T('Timur', 'East')], ['west', T('Barat', 'West')], ['north', T('Utara', 'North')]];
+  pills.forEach(([k, lab], i) => {
+    const cx = PX + 14 + (i % 2) * 140, cy = PY + 222 + Math.floor(i / 2) * 32;
+    o.push(R(cx, cy, 132, 26, `rx="13" fill="${C[k]}" stroke="#fff" stroke-width="2"`) + tx(cx + 66, cy + 18, L(lab), 15, 'text-anchor="middle" fill="#fff" font-weight="700"'));
+  });
+  o.push(R(PX + 154, PY + 286, 132, 26, 'rx="13" fill="#fff" stroke="#c9cbce" stroke-width="1.2"') +
+    tx(PX + 220, PY + 304, LANG === 'id' ? '▮ Pintu masjid' : '▮ Mosque door', 13, `text-anchor="middle" fill="${C.door}" font-weight="700"`));
+
+  // Item legenda
+  const LG = [
+    [T(['Pintu Masuk', 'Raudhah Pria', '& Wanita'], ['Entrance to', 'Rawdah for', 'Men & Women']), (x, y) => use('i-rawdah', x, y, 40)],
+    [T(['Raudhah'], ['Rawdah']), (x, y) => use('i-rawdahtile', x, y, 40)],
+    [T(['Pintu Masuk', 'Salam kepada', 'Nabi ﷺ'], ['Entrance to', 'Offer Salam', 'upon the Prophet']), (x, y) => `<circle cx="${x}" cy="${y}" r="19" fill="#1f5a2c"/>` + tx(x, y + 3, LANG === 'id' ? 'Ziarah' : 'Visit', 9, 'text-anchor="middle" fill="#fff" font-weight="700"')],
+    [T(['Isi Air', 'Zamzam'], ['Zamzam', 'Filling', 'Location']), (x, y) => use('i-drops', x, y, 34)],
+    [T(['Toilet', 'Wanita'], ["Women's", 'Restrooms']), (x, y) => use('i-woman', x, y - 6, 28, `style="color:${C.women}"`) + tx(x, y + 18, 'W.C.', 10, `text-anchor="middle" fill="${C.women}" font-weight="800"`)],
+    [T(['Toilet', 'Pria'], ["Men's", 'Restrooms']), (x, y) => use('i-man', x, y - 6, 28, 'style="color:#555"') + tx(x, y + 18, 'W.C.', 10, 'text-anchor="middle" fill="#555" font-weight="800"')],
+    [T(['Eskalator'], ['Escalator']), (x, y) => use('i-esc', x, y, 36)],
+    [T(['Akses', 'Kursi Roda'], ['Wheelchair', 'Access']), (x, y) => use('i-ramp', x, y, 34, `style="color:${C.wheel}"`)],
+    [T(['Barang', 'Hilang'], ['Lost and', 'Found']), (x, y) => use('i-lost', x, y, 34)],
+    [T(['Perpustakaan', 'Masjid', 'Nabawi'], ['Library of', 'Al-Masjid', 'An-Nabawi']), (x, y) => use('i-books', x, y, 34)],
+    [T(['Peminjaman', 'Kursi Roda'], ['Wheelchair', 'Distribution']), (x, y) => use('i-wdist', x, y, 34)],
+    [T(['Toilet', 'Difabel'], ['Restrooms for', 'Special Needs']), (x, y) => use('i-wheel', x, y - 6, 28, `style="color:${C.north}"`) + tx(x, y + 18, 'W.C.', 10, `text-anchor="middle" fill="${C.north}" font-weight="800"`)],
+    [T(['Lift ke', 'Atap'], ['Elevator to', 'the Roof']), (x, y) => use('i-lift', x, y, 34)],
+    [T(['Area Shalat', 'Tunarungu &', 'Tunawicara'], ['Prayer Area,', 'Speech & Hearing', 'Impaired']), (x, y) => use('i-ear', x, y, 32)],
+    [T(['Parkir', 'Bawah Tanah'], ['Underground', 'Parking']), (x, y) => tx(x, y + 13, 'P', 40, `text-anchor="middle" fill="${C.east}" font-weight="800"`)],
+    [T(['Pusat', 'Kesehatan'], ['Health', 'Care Centre']), (x, y) => use('i-crescent', x, y, 34)],
+    [T(['Layanan Haji', '& Umrah'], ['Hajj & Umrah', 'Services']), (x, y) => use('i-hajj', x, y, 28)],
+    [T(['Pusat Anak', 'Hilang'], ['Lost Children', 'Center']), (x, y) => use('i-kids', x, y, 34)],
+    [T(['Pusat', 'Layanan'], ['Care', 'Center']), (x, y) => use('i-care', x, y, 30)],
+    [T(['Makam', 'Nabi ﷺ'], ["Prophet's ﷺ", 'Chamber']), (x, y) => use('i-hujrah', x, y, 32)],
+  ];
+  const top = PY + 324, cw = 141, ch = 54;
+  LG.forEach(([lab, icon], i) => {
+    const x = PX + 8 + (i % 2) * (cw + 0), y = top + Math.floor(i / 2) * ch;
+    const ls = L(lab);
+    o.push(R(x, y, cw - 2, ch - 3, 'fill="#fff" stroke="#e2ded4" stroke-width="1"'));
+    const fs = ls.length > 2 ? 10.2 : 12;
+    o.push(lines(x + 8, y + (ch - 3) / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.35, ls, fs, fs * 1.2, 'fill="#333" font-weight="600"'));
+    o.push(icon(x + cw - 26, y + (ch - 3) / 2));
+  });
+  const fy = top + 10 * ch + 6;
+  o.push(R(PX + 8, fy, PW - 16, 64, `rx="8" fill="${C.brand}"`));
+  o.push(tx(PX + PW / 2, fy + 26, LANG === 'id' ? 'Disusun oleh TAIBA MEDINA' : 'Compiled by TAIBA MEDINA', 14, 'text-anchor="middle" fill="#fff" font-weight="700" letter-spacing="1"'));
+  o.push(tx(PX + PW / 2, fy + 46, LANG === 'id' ? 'Pintu 1–42 · Gerbang 301–370 · Toilet 201–236' : 'Doors 1–42 · Gates 301–370 · Restrooms 201–236', 11, 'text-anchor="middle" fill="#e7cf9f"'));
+  return o.join('');
+}
+
+/* =========================== INTERAKSI ============================ */
+const svg = document.getElementById('map');
+const box = document.getElementById('mapbox');
+const info = document.getElementById('info');
+let VB = { x: 0, y: 0, w: W, h: H };
+let selected = null;
+
+const I18N = {
+  id: { tagline: 'Panduan Jamaah di Madinah', h1a: 'Peta Interaktif', h1b: 'Masjid Nabawi & Pelatarannya', png: 'Unduh PNG', print: 'Cetak',
+    ph: 'Cari: pintu 25, gerbang 325, toilet 229, raudhah, zamzam…', none: 'Tidak ditemukan. Coba nomor (mis. 25, 229, 325) atau kata kunci.' },
+  en: { tagline: 'Pilgrim guide to Madinah', h1a: 'Interactive Map', h1b: 'Al-Masjid An-Nabawi & Courtyards', png: 'Download PNG', print: 'Print',
+    ph: 'Search: door 25, gate 325, restroom 229, rawdah, zamzam…', none: 'Nothing found. Try a number (e.g. 25, 229, 325) or a keyword.' },
+};
+const LAYERS = [
+  ['door', T('Pintu Masjid', 'Mosque doors'), C.door],
+  ['gate', T('Gerbang', 'Gates'), C.south],
+  ['wc', T('Toilet', 'Restrooms'), C.north],
+  ['park', T('Parkir', 'Parking'), C.east],
+  ['access', T('Aksesibilitas', 'Accessibility'), C.wheel],
+  ['service', T('Layanan', 'Services'), C.brown],
+  ['label', T('Label & Area', 'Labels & areas'), '#888'],
+];
+const hidden = new Set();
+
+function render() {
+  svg.innerHTML = build();
+  applyVB();
+  renderChips();
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = I18N[LANG][el.dataset.i18n]; });
+  document.getElementById('q').placeholder = I18N[LANG].ph;
+  document.getElementById('btnLang').textContent = LANG === 'id' ? 'EN' : 'ID';
+  if (selected && REG[selected]) select(selected, false); else showWelcome();
+}
+
+function renderChips() {
+  const c = document.getElementById('chips');
+  c.innerHTML = LAYERS.map(([k, lab, col]) => `<button class="chip ${hidden.has(k) ? 'off' : ''}" data-k="${k}"><i style="background:${col}"></i>${esc(L(lab))}</button>`).join('');
+  LAYERS.forEach(([k]) => svg.classList.toggle('hide-' + k, hidden.has(k)));
+}
+document.getElementById('chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); renderChips();
+});
+
+/* --------- zoom & pan --------- */
+function applyVB() { svg.setAttribute('viewBox', `${VB.x} ${VB.y} ${VB.w} ${VB.h}`); }
+function clampVB() {
+  const minW = 180; VB.w = Math.min(W * 1.05, Math.max(minW, VB.w)); VB.h = VB.w * H / W;
+  VB.x = Math.min(W - VB.w * 0.25, Math.max(-VB.w * 0.75, VB.x));
+  VB.y = Math.min(H - VB.h * 0.25, Math.max(-VB.h * 0.75, VB.y));
+}
+function scalePx() { const r = box.getBoundingClientRect(); return Math.max(VB.w / r.width, VB.h / r.height); }
+function toSvg(cx, cy) {
+  const r = box.getBoundingClientRect(); const s = scalePx();
+  const ox = (r.width - VB.w / s) / 2, oy = (r.height - VB.h / s) / 2;
+  return { x: VB.x + (cx - r.left - ox) * s, y: VB.y + (cy - r.top - oy) * s };
+}
+function zoomAt(f, cx, cy) {
+  const p = cx == null ? { x: VB.x + VB.w / 2, y: VB.y + VB.h / 2 } : toSvg(cx, cy);
+  const nw = Math.min(W * 1.05, Math.max(180, VB.w * f)); const k = nw / VB.w;
+  VB.x = p.x - (p.x - VB.x) * k; VB.y = p.y - (p.y - VB.y) * k; VB.w = nw; VB.h = nw * H / W;
+  clampVB(); applyVB();
+}
+function animateTo(t, ms = 450) {
+  const s = { ...VB }, t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    VB = { x: s.x + (t.x - s.x) * e, y: s.y + (t.y - s.y) * e, w: s.w + (t.w - s.w) * e, h: s.h + (t.h - s.h) * e };
+    applyVB(); if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function focusOn(x, y, w = 520) { const h = w * H / W; animateTo({ x: x - w / 2, y: y - h / 2, w, h }); }
+box.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+document.getElementById('zin').onclick = () => zoomAt(0.7);
+document.getElementById('zout').onclick = () => zoomAt(1 / 0.7);
+document.getElementById('zreset').onclick = () => animateTo({ x: 0, y: 0, w: W, h: H });
+
+const ptrs = new Map(); let drag = null; let moved = 0;
+box.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.zoom')) return;
+  box.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  moved = 0;
+  if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, vb: { ...VB }, s: scalePx() };
+  else if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()];
+    drag = { pinch: Math.hypot(a.x - b.x, a.y - b.y), vb: { ...VB }, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+  }
+  box.classList.add('drag');
+});
+box.addEventListener('pointermove', (e) => {
+  if (!ptrs.has(e.pointerId) || !drag) return;
+  const prev = ptrs.get(e.pointerId);
+  moved += Math.abs(e.clientX - prev.x) + Math.abs(e.clientY - prev.y);
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 1 && !drag.pinch) {
+    VB.x = drag.vb.x - (e.clientX - drag.x) * drag.s; VB.y = drag.vb.y - (e.clientY - drag.y) * drag.s; clampVB(); applyVB();
+  } else if (ptrs.size === 2 && drag.pinch) {
+    const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+    VB = { ...drag.vb }; zoomAt(drag.pinch / d, drag.cx, drag.cy);
+  }
+});
+const endPtr = (e) => {
+  ptrs.delete(e.pointerId);
+  if (ptrs.size === 0) { box.classList.remove('drag'); drag = null; }
+  else if (ptrs.size === 1) { const [p] = [...ptrs.values()]; drag = { x: p.x, y: p.y, vb: { ...VB }, s: scalePx() }; }
+};
+box.addEventListener('pointerup', (e) => {
+  const wasClick = moved < 6 && ptrs.size === 1;
+  endPtr(e);
+  if (wasClick) {
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const h = el && el.closest && el.closest('.hot');
+    if (h) select(h.dataset.id, false);
+  }
+});
+box.addEventListener('pointercancel', endPtr);
+
+/* --------- seleksi & info --------- */
+const KCOL = (r) => r.kind === 'door' ? C.door : r.side ? C[r.side] : r.kind === 'park' ? C.east : C.brand;
+function tagLabel(r) { return r.num != null ? r.num : ({ wc: 'WC', park: 'P', access: '♿', service: '★', landmark: '◆', area: '▦' })[r.kind] || '•'; }
+function nearest(r, kind, n = 2) {
+  return Object.values(REG).filter((q) => q.kind === kind && q.id !== r.id)
+    .map((q) => [q, Math.hypot(q.x - r.x, q.y - r.y)]).sort((a, b) => a[1] - b[1]).slice(0, n).map((a) => a[0]);
+}
+function select(id, zoom = true) {
+  const r = REG[id]; if (!r) return;
+  selected = id;
+  const hl = svg.querySelector('#hl');
+  hl.innerHTML = `<circle cx="${r.x}" cy="${r.y}" r="26" fill="none" stroke="#ffb400" stroke-width="5" class="pulse"/><circle cx="${r.x}" cy="${r.y}" r="20" fill="none" stroke="#ffb400" stroke-width="3"/>`;
+  if (zoom) focusOn(r.x, r.y);
+  const near = [];
+  if (r.kind !== 'gate') near.push([T('Gerbang pelataran terdekat', 'Nearest courtyard gates'), nearest(r, 'gate')]);
+  if (r.kind !== 'door') near.push([T('Pintu masjid terdekat', 'Nearest mosque doors'), nearest(r, 'door')]);
+  if (r.kind !== 'wc') near.push([T('Toilet terdekat', 'Nearest restrooms'), nearest(r, 'wc')]);
+  info.innerHTML = `<button class="close" onclick="info.classList.remove('open')">×</button>
+    <h2>${esc(L(r.title))}</h2>
+    <div class="kind">${esc(L(KIND[r.kind]))}${r.side ? ' · ' + esc(L(SIDE[r.side])) : ''}</div>
+    <p>${esc(L(r.desc))}</p>
+    ${near.map(([h, list]) => `<div class="near"><h3>${esc(L(h))}</h3>${list.map((q) =>
+      `<button data-go="${q.id}"><span class="tag" style="background:${KCOL(q)}">${esc(tagLabel(q))}</span>${esc(L(q.title))}</button>`).join('')}</div>`).join('')}
+    <p class="note">${LANG === 'id' ? 'Jarak “terdekat” dihitung lurus di peta. Petunjuk & pembagian area dapat berubah saat musim ramai — ikuti arahan petugas.' : '“Nearest” is a straight-line distance on the map. Signage and area assignments may change in peak season — follow staff directions.'}</p>`;
+  info.classList.add('open');
+}
+info.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) select(b.dataset.go); });
+function showWelcome() {
+  const id = LANG === 'id';
+  info.innerHTML = `<button class="close" onclick="info.classList.remove('open')">×</button>
+  <h2>${id ? 'Ahlan wa sahlan 👋' : 'Ahlan wa sahlan 👋'}</h2>
+  <div class="kind">TAIBA MEDINA</div>
+  <p>${id ? 'Ketuk/klik nomor pintu, gerbang, toilet, atau ikon apa pun di peta untuk melihat keterangan dan fasilitas terdekat.' : 'Tap/click any door, gate, restroom number or icon on the map to see details and the nearest facilities.'}</p>
+  <div class="tips">
+    <b>${id ? 'Cara membaca nomor:' : 'How to read the numbers:'}</b><br>
+    ▮ <b>1–42</b> — ${id ? 'pintu masuk gedung masjid' : 'mosque building doors'}<br>
+    ▮ <b>201–236</b> — ${id ? 'blok toilet & wudhu' : 'restroom & ablution blocks'}<br>
+    ▮ <b>301–370</b> — ${id ? 'gerbang pagar pelataran' : 'courtyard fence gates'}<br>
+    ${id ? 'Warna menunjukkan sisi: hijau = selatan (kiblat), ungu = barat daya, oranye = barat, merah = utara, biru = timur.' : 'Colour shows the side: green = south (qiblah), purple = southwest, orange = west, red = north, blue = east.'}
+  </div>
+  <div class="near"><h3>${id ? 'Pintasan' : 'Shortcuts'}</h3>
+    ${['rawdah-entry', 'salam-entry', 'hujrah', 'zamzam', 'baqi', 'door-1', 'door-21'].map((k) => REG[k] ? `<button data-go="${k}"><span class="tag" style="background:${KCOL(REG[k])}">${esc(tagLabel(REG[k]))}</span>${esc(L(REG[k].title))}</button>` : '').join('')}
+  </div>
+  <p class="note">${id ? 'Orientasi mengikuti peta resmi: arah atas adalah Kiblat (selatan), timur di kiri. Kunjungan Raudhah memerlukan izin dari aplikasi Nusuk.' : 'Orientation follows the official map: up is the Qiblah (south), east is on the left. Rawdah visits need a Nusuk permit.'}</p>`;
+}
+
+/* --------- pencarian --------- */
+const q = document.getElementById('q'), res = document.getElementById('results');
+const SYN = {
+  toilet: ['wc', 'restroom', 'kamar mandi', 'wudhu', 'wudu'], pintu: ['door', 'bab'], gerbang: ['gate'], parkir: ['parking'],
+  raudhah: ['rawdah', 'raudah', 'roudhoh'], wanita: ['women', 'perempuan', 'akhwat'], pria: ['men', 'laki'],
+  zamzam: [], eskalator: ['escalator'], lift: ['elevator'], 'kursi roda': ['wheelchair'], makam: ['chamber', 'hujrah', 'grave'],
+  kesehatan: ['health', 'klinik', 'clinic'], hilang: ['lost'],
+};
+function hay(r) {
+  let s = [r.title.id, r.title.en, r.desc.id, r.desc.en, KIND[r.kind].id, KIND[r.kind].en].join(' ').toLowerCase();
+  for (const k in SYN) if (s.includes(k) || SYN[k].some((w) => s.includes(w))) s += ' ' + k + ' ' + SYN[k].join(' ');
+  return s;
+}
+let hits = [], act = 0;
+function search() {
+  const s = q.value.trim().toLowerCase();
+  if (!s) { res.classList.remove('open'); return; }
+  const num = (s.match(/\d+/) || [])[0];
+  const words = s.replace(/\d+/g, ' ').split(/\s+/).filter(Boolean);
+  hits = Object.values(REG).filter((r) => {
+    if (num) { if (String(r.num) !== num) return false; }
+    const h = hay(r);
+    return words.every((w) => h.includes(w)) && (num || words.length);
+  }).sort((a, b) => (b.num != null) - (a.num != null)).slice(0, 30);
+  act = 0;
+  res.innerHTML = hits.length ? hits.map((r, i) => `<button class="${i === 0 ? 'act' : ''}" data-go="${r.id}"><span class="tag" style="background:${KCOL(r)}">${esc(tagLabel(r))}</span><span>${esc(L(r.title))}<br><small style="color:#888">${esc(L(KIND[r.kind]))}${r.side ? ' · ' + esc(L(SIDE[r.side])) : ''}</small></span></button>`).join('')
+    : `<div class="empty">${I18N[LANG].none}</div>`;
+  res.classList.add('open');
+}
+q.addEventListener('input', search);
+q.addEventListener('focus', search);
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % Math.max(1, hits.length);
+    [...res.querySelectorAll('button')].forEach((b, i) => b.classList.toggle('act', i === act));
+  } else if (e.key === 'Enter' && hits[act]) { select(hits[act].id); res.classList.remove('open'); q.blur(); }
+  else if (e.key === 'Escape') res.classList.remove('open');
+});
+res.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { select(b.dataset.go); res.classList.remove('open'); } });
+document.addEventListener('click', (e) => { if (!e.target.closest('.search')) res.classList.remove('open'); });
+
+/* --------- bahasa, PNG, cetak --------- */
+document.getElementById('btnLang').onclick = () => { LANG = LANG === 'id' ? 'en' : 'id'; localStorage.setItem('tm-lang', LANG); render(); };
+document.getElementById('btnPrint').onclick = () => { const v = { ...VB }; VB = { x: 0, y: 0, w: W, h: H }; applyVB(); setTimeout(() => { window.print(); VB = v; applyVB(); }, 50); };
+document.getElementById('btnPng').onclick = () => {
+  const clone = svg.cloneNode(true);
+  clone.setAttribute('viewBox', `0 0 ${W} ${H}`); clone.setAttribute('width', W); clone.setAttribute('height', H);
+  clone.querySelector('#hl').innerHTML = '';
+  LAYERS.forEach(([k]) => { if (hidden.has(k)) clone.querySelectorAll('.L-' + k).forEach((n) => n.remove()); });
+  clone.insertAdjacentHTML('afterbegin', `<style>text{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}</style>`);
+  const data = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  img.onload = () => {
+    const k = 2, cv = document.createElement('canvas'); cv.width = W * k; cv.height = H * k;
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    cv.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `peta-masjid-nabawi-taiba-medina-${LANG}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+};
+
+render();
+// Layar sempit (HP): mulai dari area masjid & pelataran agar lebih besar
+if (box.clientWidth < 700) { VB = { x: 70, y: 150, w: 1320, h: 1320 * H / W }; applyVB(); }
+// deep-link: peta-nabawi.html#25 / #gate-325 / #wc-229
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  if (REG[h]) return select(h);
+  const n = h.replace(/\D/g, ''); const r = Object.values(REG).find((x) => String(x.num) === n);
+  if (r) select(r.id);
+}
+window.addEventListener('hashchange', fromHash); fromHash();
+</script>
+</body>
+</html>

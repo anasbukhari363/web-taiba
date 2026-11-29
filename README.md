@@ -8,6 +8,20 @@ Powered by [**ffmpeg.wasm**](https://github.com/ffmpegwasm/ffmpeg.wasm) — the 
 FFmpeg engine that desktop editors use, compiled to WebAssembly and running
 entirely inside the browser.
 
+## 🕌 Peta Interaktif Masjid Nabawi
+
+`public/peta-nabawi.html` — peta Masjid Nabawi & pelatarannya versi **Taiba Medina**
+(dibuka di `/peta-nabawi.html`, atau langsung dobel-klik file-nya; tanpa dependensi).
+
+- Semua **pintu masjid 1–42**, **gerbang pelataran 301–370**, dan **blok toilet 201–236**
+  (lengkap dengan jenis: pria / wanita / difabel) dengan warna sisi seperti peta resmi
+- Raudhah, Makam Nabi ﷺ, pintu masuk Raudhah, jalur Salam, eskalator, lift ke atap,
+  akses kursi roda, parkir bawah tanah, Zamzam, layanan kesehatan, perpustakaan, dll.
+- **Pencarian** (mis. `25`, `229`, `325`, `toilet wanita`, `raudhah`), klik untuk detail
+  + fasilitas terdekat, zoom/geser (termasuk pinch di HP), filter lapisan
+- Bahasa **Indonesia / English**, **Unduh PNG** resolusi tinggi, dan mode **cetak A3**
+- Deep-link: `peta-nabawi.html#25`, `#gate-325`, `#wc-229`
+
 ## ✨ Features
 
 - **Import** — drag & drop or pick a file (MP4, MOV, WebM, MKV…)
