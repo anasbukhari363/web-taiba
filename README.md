@@ -21,6 +21,7 @@ entirely inside the browser.
   + fasilitas terdekat, zoom/geser (termasuk pinch di HP), filter lapisan
 - Bahasa **Indonesia / English**, **Unduh PNG** resolusi tinggi, dan mode **cetak A3**
 - Deep-link: `peta-nabawi.html#25`, `#gate-325`, `#wc-229`
+- Versi gambar siap cetak: `public/peta-masjid-nabawi-taiba-medina.png` (4000×2708)
 
 ## ✨ Features
 
