@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Peta Masjid Nabawi & Pelatarannya — Taiba Medina</title>
 <meta name="description" content="Peta interaktif Masjid Nabawi oleh Taiba Medina: pintu masjid 1–42, gerbang pelataran 301–370, toilet 201–236, eskalator, akses kursi roda, Raudhah, parkir bawah tanah, dan fasilitas lainnya." />
 <meta name="theme-color" content="#0f4d3a" />
@@ -189,7 +189,8 @@
    orientasi sama dengan peta resmi: Kiblat/Selatan di atas, Timur di kiri).
    ===================================================================== */
 const W = 2000, H = 1354;
-let LANG = (localStorage.getItem('tm-lang') || 'id');
+let LANG = 'id';
+try { LANG = localStorage.getItem('tm-lang') || 'id'; } catch (e) { /* storage tidak tersedia */ }
 const T = (id, en) => ({ id, en: en ?? id });
 const L = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[LANG] ?? o.id));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1060,7 +1061,7 @@ res.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); 
 document.addEventListener('click', (e) => { if (!e.target.closest('.search')) res.classList.remove('open'); });
 
 /* --------- bahasa, PNG, cetak --------- */
-document.getElementById('btnLang').onclick = () => { LANG = LANG === 'id' ? 'en' : 'id'; localStorage.setItem('tm-lang', LANG); render(); };
+document.getElementById('btnLang').onclick = () => { LANG = LANG === 'id' ? 'en' : 'id'; try { localStorage.setItem('tm-lang', LANG); } catch (e) { /* abaikan */ } render(); };
 document.getElementById('btnPrint').onclick = () => { const v = { ...VB }; VB = { x: 0, y: 0, w: W, h: H }; applyVB(); setTimeout(() => { window.print(); VB = v; applyVB(); }, 50); };
 document.getElementById('btnPng').onclick = () => {
   const clone = svg.cloneNode(true);
@@ -1078,6 +1079,9 @@ document.getElementById('btnPng').onclick = () => {
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
 };
 
+// Di dalam frame tersandbox (mis. pratinjau) unduhan & cetak diblokir: sembunyikan tombolnya
+let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+if (framed) { document.getElementById('btnPng').style.display = 'none'; document.getElementById('btnPrint').style.display = 'none'; }
 render();
 // Layar sempit (HP): mulai dari area masjid & pelataran agar lebih besar
 if (box.clientWidth < 700) { VB = { x: 70, y: 150, w: 1320, h: 1320 * H / W }; applyVB(); }
