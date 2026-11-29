@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Peta Masjid Nabawi & Pelatarannya — Taiba Medina</title>
 <meta name="description" content="Peta interaktif Masjid Nabawi oleh Taiba Medina: pintu masjid 1–42, gerbang pelataran 301–370, toilet 201–236, eskalator, akses kursi roda, Raudhah, parkir bawah tanah, dan fasilitas lainnya." />
-<meta name="theme-color" content="#0f4d3a" />
+<meta name="theme-color" content="#0d4824" />
 <style>
   :root {
-    --brand: #0f4d3a;
-    --brand-2: #16654c;
+    --brand: #0d4824;
+    --brand-2: #15663a;
+    --gold-2: #d9c49d;
     --gold: #b38a4d;
     --ink: #24272b;
     --muted: #6b7078;
@@ -28,11 +29,14 @@
   header.top {
     display: flex; align-items: center; gap: 12px;
     padding: 10px 16px;
-    background: var(--brand);
+    background: linear-gradient(100deg, var(--brand) 0%, var(--brand) 55%, var(--brand-2) 100%);
+    border-bottom: 3px solid var(--gold);
     color: #fff;
   }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
-  .logo svg { width: 38px; height: 38px; }
+  .logo svg, .logo img { width: 44px; height: 44px; display: block; }
+  .logo img { width: auto; max-width: 170px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px 8px; }
+  .logo img[hidden] { display: none; }
   .logo b { display: block; letter-spacing: .14em; font-size: 15px; }
   .logo small { display: block; color: #d9c49d; font-size: 11px; letter-spacing: .04em; }
   header h1 { margin: 0 0 0 8px; font-size: 16px; font-weight: 600; opacity: .95; flex: 1; }
@@ -52,7 +56,7 @@
     width: 100%; padding: 9px 12px 9px 34px; border: 1px solid #cfd3d8; border-radius: 10px;
     font: inherit; font-size: 14px; outline: none;
   }
-  .search input:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(22,101,76,.15); }
+  .search input:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(13,72,36,.18); }
   .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
   .results {
     position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px);
@@ -146,16 +150,9 @@
 <body>
 <header class="top">
   <a class="logo" href="#" aria-label="Taiba Medina">
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="23" fill="#fff" opacity=".1"/>
-      <path d="M10 38h28v-4H10z" fill="#d9c49d"/>
-      <path d="M13 34c0-9 5-15 11-17 6 2 11 8 11 17z" fill="#2fa36b"/>
-      <path d="M24 17v-7" stroke="#d9c49d" stroke-width="2"/>
-      <circle cx="24" cy="9" r="2" fill="#d9c49d"/>
-      <path d="M7 38V20M41 38V20" stroke="#d9c49d" stroke-width="2.4"/>
-      <path d="M5.5 20h3l-1.5-4zM39.5 20h3l-1.5-4z" fill="#d9c49d"/>
-    </svg>
-    <span><b>TAIBA MEDINA</b><small data-i18n="tagline">Panduan Jamaah di Madinah</small></span>
+    <svg id="hdrEmblem" viewBox="0 0 48 48" aria-hidden="true"></svg>
+    <img id="hdrLogo" alt="Taiba Medina" hidden />
+    <span id="hdrWord"><b>TAIBA MEDINA</b><small data-i18n="tagline">Tour &amp; Travel · Umroh &amp; Halal Tour</small></span>
   </a>
   <h1><span data-i18n="h1a">Peta Interaktif</span> · <span style="color:#fff" data-i18n="h1b">Masjid Nabawi & Pelatarannya</span></h1>
   <button class="btn" id="btnLang" title="Bahasa / Language">EN</button>
@@ -189,6 +186,18 @@
    orientasi sama dengan peta resmi: Kiblat/Selatan di atas, Timur di kiri).
    ===================================================================== */
 const W = 2000, H = 1354;
+/* LOGO RESMI: tempel logo Taiba Medina sebagai data URI (PNG/SVG), mis.
+   const LOGO_SRC = 'data:image/png;base64,iVBORw0...';  LOGO_RATIO = lebar/tinggi logo.
+   Selama kosong, dipakai emblem kubah + tulisan TAIBA MEDINA di bawah. */
+const LOGO_SRC = '';
+const LOGO_RATIO = 3;
+// Emblem pengganti (viewBox 0 0 48 48): lencana hijau-emas dengan kubah & menara
+const EMBLEM = `<circle cx="24" cy="24" r="23.5" fill="#0d4824"/><circle cx="24" cy="24" r="21" fill="none" stroke="#b38a4d" stroke-width="1.6"/>
+<circle cx="24" cy="24" r="18.6" fill="none" stroke="#b38a4d" stroke-width=".6" stroke-dasharray="1.6 1.4"/>
+<path d="M12.5 35h23v-2.6h-23z" fill="#d9c49d"/><path d="M15 32.4c0-8 4-13 9-14.8 5 1.8 9 6.8 9 14.8z" fill="#fff"/>
+<path d="M19 22.5c-1.7 2.2-2.6 5.4-2.6 9.4" stroke="#0d4824" stroke-width=".9" fill="none" opacity=".35"/>
+<path d="M24 17.6v-5.2" stroke="#d9c49d" stroke-width="1.4"/><path d="M24 9.6a1.8 1.8 0 1 0 .01 0z" fill="#d9c49d"/>
+<path d="M10.6 35V21.5M37.4 35V21.5" stroke="#fff" stroke-width="2.1"/><path d="M9.3 21.6h2.6l-1.3-3.6zM36.1 21.6h2.6l-1.3-3.6z" fill="#d9c49d"/>`;
 let LANG = 'id';
 try { LANG = localStorage.getItem('tm-lang') || 'id'; } catch (e) { /* storage tidak tersedia */ }
 const T = (id, en) => ({ id, en: en ?? id });
@@ -197,7 +206,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 const C = {
   south: '#5f7d3c', sw: '#6d4c9c', west: '#e2801f', north: '#c8163f', east: '#1d6db3',
-  brand: '#0f4d3a', gold: '#b38a4d', wall: '#4d4f53', door: '#5a5c60', brown: '#8a673a',
+  brand: '#0d4824', gold: '#b38a4d', wall: '#4d4f53', door: '#5a5c60', brown: '#8a673a',
   pink: '#f4d7e7', pinkLine: '#c77fb0', women: '#b0237a', esc: '#2aa84a', wheel: '#1f3f9c',
 };
 const SIDE = {
@@ -787,9 +796,15 @@ function brandAndLegend() {
   const AR = `text-anchor="middle" fill="${C.gold}" font-family="'Amiri','Noto Naskh Arabic','Scheherazade New','Traditional Arabic',serif" font-weight="700"`;
   o.push(`<text x="1752" y="186" font-size="52" ${AR}>المسجد</text><text x="1752" y="244" font-size="52" ${AR}>النبوي</text>`);
   o.push(use('i-dome-hero', 1888, 200, 104));
-  o.push(`<text x="1785" y="286" font-size="26" text-anchor="middle" fill="${C.brand}" font-weight="800" letter-spacing="7">TAIBA MEDINA</text>`);
-  o.push(`<path d="M1652 300H1772M1798 300H1918" stroke="${C.gold}" stroke-width="1.5"/><path d="M1785 294l6 6-6 6-6-6z" fill="${C.gold}"/>`);
-  o.push(tx(1785, 318, LANG === 'id' ? 'Panduan Jamaah di Madinah Al-Munawwarah' : 'Pilgrim guide to Madinah Al-Munawwarah', 12, `text-anchor="middle" fill="#6b7078"`));
+  if (LOGO_SRC) {
+    const lh = 64, lw = Math.min(290, lh * LOGO_RATIO);
+    o.push(`<image href="${LOGO_SRC}" x="${1786 - lw / 2}" y="${262}" width="${lw}" height="${lh}" preserveAspectRatio="xMidYMid meet"/>`);
+  } else {
+    o.push(`<svg x="1640" y="262" width="56" height="56" viewBox="0 0 48 48">${EMBLEM}</svg>`);
+    o.push(`<text x="1704" y="292" font-size="25" fill="${C.brand}" font-weight="800" letter-spacing="4.2">TAIBA MEDINA</text>`);
+    o.push(`<path d="M1705 301H1933" stroke="${C.gold}" stroke-width="1.4"/>`);
+    o.push(tx(1705, 316, LANG === 'id' ? 'Tour & Travel · Umroh & Halal Tour' : 'Tour & Travel · Umrah & Halal Tour', 12.2, `fill="${C.gold}" font-weight="600" letter-spacing=".4"`));
+  }
 
   // Panel
   const PX = 1638, PY = 338, PW = 298;
@@ -861,9 +876,9 @@ let VB = { x: 0, y: 0, w: W, h: H };
 let selected = null;
 
 const I18N = {
-  id: { tagline: 'Panduan Jamaah di Madinah', h1a: 'Peta Interaktif', h1b: 'Masjid Nabawi & Pelatarannya', png: 'Unduh PNG', print: 'Cetak',
+  id: { tagline: 'Tour & Travel · Umroh & Halal Tour', h1a: 'Peta Interaktif', h1b: 'Masjid Nabawi & Pelatarannya', png: 'Unduh PNG', print: 'Cetak',
     ph: 'Cari: pintu 25, gerbang 325, toilet 229, raudhah, zamzam…', none: 'Tidak ditemukan. Coba nomor (mis. 25, 229, 325) atau kata kunci.' },
-  en: { tagline: 'Pilgrim guide to Madinah', h1a: 'Interactive Map', h1b: 'Al-Masjid An-Nabawi & Courtyards', png: 'Download PNG', print: 'Print',
+  en: { tagline: 'Tour & Travel · Umrah & Halal Tour', h1a: 'Interactive Map', h1b: 'Al-Masjid An-Nabawi & Courtyards', png: 'Download PNG', print: 'Print',
     ph: 'Search: door 25, gate 325, restroom 229, rawdah, zamzam…', none: 'Nothing found. Try a number (e.g. 25, 229, 325) or a keyword.' },
 };
 const LAYERS = [
@@ -878,6 +893,9 @@ const LAYERS = [
 const hidden = new Set();
 
 function render() {
+  const he = document.getElementById('hdrEmblem'), hl = document.getElementById('hdrLogo');
+  if (LOGO_SRC) { hl.src = LOGO_SRC; hl.hidden = false; he.style.display = 'none'; document.getElementById('hdrWord').style.display = 'none'; }
+  else he.innerHTML = EMBLEM;
   svg.innerHTML = build();
   applyVB();
   renderChips();
